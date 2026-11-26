@@ -1,0 +1,277 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="stylesheet" href="_ds/modernist-9fe4f607-8d25-4aab-80b7-0807257935ee/styles.css">
+<script src="_ds/modernist-9fe4f607-8d25-4aab-80b7-0807257935ee/_ds_bundle.js"></script>
+<style>
+@keyframes tiqBob { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(-6px); } }
+@keyframes tiqPulse { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
+@keyframes tiqPop { 0% { opacity: 0; transform: translateY(10px) scale(0.92); } 100% { opacity: 1; transform: none; } }
+@keyframes tiqLegA { 0%, 100% { transform: rotate(28deg); } 50% { transform: rotate(-28deg); } }
+@keyframes tiqLegB { 0%, 100% { transform: rotate(-28deg); } 50% { transform: rotate(28deg); } }
+@keyframes tiqDot { 0%, 80%, 100% { opacity: 0.25; } 40% { opacity: 1; } }
+</style>
+</helmet>
+<div style="position: fixed; right: clamp(12px, 3vw, 28px); bottom: 124px; z-index: 61; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; font-family: Archivo, sans-serif; color: #F2F5F5; pointer-events: none;">
+
+  <sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+    <div style="pointer-events: auto; width: min(380px, calc(100vw - 24px)); height: min(560px, calc(100vh - 140px)); background: rgba(10,15,17,0.96); backdrop-filter: blur(12px); border: 1px solid #2EC4B6; box-shadow: 0 0 60px rgba(46,196,182,0.25), 10px 10px 0 #2EC4B6; display: flex; flex-direction: column; animation: tiqPop .25s ease-out;">
+      <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 14px 14px 18px; border-bottom: 1px solid #2E3638;">
+        <div style="display: flex; align-items: center; gap: 12px;">
+          <span style="width: 10px; height: 10px; background: #2EC4B6; animation: tiqPulse 1.6s ease-in-out infinite;"></span>
+          <div style="display: flex; flex-direction: column; gap: 2px;">
+            <strong style="font-size: 16px;">Tiq</strong>
+            <span style="font-family: Orbitron, sans-serif; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: #2EC4B6;">STRATTIQ AI guide</span>
+          </div>
+        </div>
+        <button onClick="{{ toggle }}" aria-label="Close chat" style="width: 44px; height: 44px; background: transparent; border: 1px solid #2E3638; color: #F2F5F5; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0;" style-hover="border-color: #2EC4B6; color: #2EC4B6;">
+          <svg viewBox="0 0 24 24" style="width: 18px; height: 18px;" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M6 6l12 12M18 6L6 18"></path></svg>
+        </button>
+      </div>
+      <div ref="{{ listRef }}" style="flex: 1; overflow-y: auto; padding: 18px; display: flex; flex-direction: column; gap: 12px;">
+        <sc-for list="{{ msgs }}" as="m" hint-placeholder-count="1">
+          <div style="{{ m.style }}">{{ m.text }}</div>
+        </sc-for>
+        <sc-if value="{{ typing }}" hint-placeholder-val="{{ false }}">
+          <div style="align-self: flex-start; display: flex; gap: 6px; padding: 14px 16px; background: #151D20; border: 1px solid #2E3638;">
+            <span style="width: 7px; height: 7px; background: #2EC4B6; animation: tiqDot 1.2s infinite;"></span>
+            <span style="width: 7px; height: 7px; background: #2EC4B6; animation: tiqDot 1.2s .2s infinite;"></span>
+            <span style="width: 7px; height: 7px; background: #2EC4B6; animation: tiqDot 1.2s .4s infinite;"></span>
+          </div>
+        </sc-if>
+      </div>
+      <div style="display: flex; gap: 8px; padding: 0 18px 12px; flex-wrap: wrap;">
+        <sc-for list="{{ chips }}" as="c" hint-placeholder-count="4">
+          <button onClick="{{ c.ask }}" style="background: transparent; border: 1px solid #2E3638; color: #C6CED0; font: inherit; font-size: 13px; padding: 8px 10px; cursor: pointer; text-align: left;" style-hover="border-color: #2EC4B6; color: #2EC4B6;">{{ c.label }}</button>
+        </sc-for>
+      </div>
+      <form onSubmit="{{ submit }}" style="display: flex; border-top: 1px solid #2E3638;">
+        <input value="{{ draft }}" onChange="{{ onDraft }}" placeholder="Ask Tiq anything" aria-label="Message" style="flex: 1; min-width: 0; background: transparent; border: none; color: #F2F5F5; font: inherit; font-size: 15px; padding: 16px 18px; outline: none;">
+        <button type="submit" aria-label="Send" style="width: 56px; background: #2EC4B6; border: none; cursor: pointer; display: flex; align-items: center; justify-content: center; padding: 0;" style-hover="background: #5CD1C6;">
+          <svg viewBox="0 0 24 24" style="width: 20px; height: 20px;" fill="none" stroke="#0F1416" stroke-width="2.4" stroke-linecap="square"><path d="M5 12h14M13 6l6 6-6 6"></path></svg>
+        </button>
+      </form>
+    </div>
+  </sc-if>
+
+</div>
+<div style="{{ wrapStyle }}">
+  <sc-if value="{{ showBubble }}" hint-placeholder-val="{{ false }}">
+    <div onClick="{{ toggle }}" style="{{ bubbleStyle }}">{{ bubble }}</div>
+  </sc-if>
+  <button onClick="{{ poke }}" aria-label="Chat with Tiq, the STRATTIQ assistant" style="{{ botBtnStyle }}">
+    <div style="{{ bobStyle }}">
+      <div style="{{ bodyStyle }}">
+        <span style="position: absolute; left: 50%; top: -20px; width: 2px; height: 16px; background: #F2F5F5; margin-left: -1px;"></span>
+        <span style="position: absolute; left: 50%; top: -26px; width: 10px; height: 10px; margin-left: -5px; background: #2EC4B6; animation: tiqPulse 1.4s ease-in-out infinite;"></span>
+        <div style="position: absolute; inset: 0; border: 3px solid #F2F5F5; border-radius: 18px 18px 0 18px; background: #0F1416; box-shadow: 0 0 30px rgba(46,196,182,0.35);"></div>
+        <span style="{{ eyeL }}"></span>
+        <span style="{{ eyeR }}"></span>
+        <span style="{{ mouth }}"></span>
+        <span style="{{ tail }}"></span>
+      </div>
+      <span style="{{ legL }}"></span>
+      <span style="{{ legR }}"></span>
+    </div>
+  </button>
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;chatty&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;},&quot;voice&quot;:{&quot;editor&quot;:&quot;boolean&quot;,&quot;default&quot;:true,&quot;tsType&quot;:&quot;boolean&quot;}}">
+class Component extends DCLogic {
+  state = { open: false, msgs: [{ who: 'bot', text: "Hi, I'm Tiq. I make complex business simple. Also, I never take coffee breaks. Ask me anything." }], draft: '', typing: false, bubble: '', eye: { x: 0, y: 0 }, blink: false, talk: false, spin: 0, mood: 'happy', pos: null, running: false, dur: 0, dir: -1, hop: false };
+  listRef = React.createRef();
+  seen = {};
+
+  Z() { const z = parseFloat(getComputedStyle(document.documentElement).zoom); return z > 0 ? z : 1; }
+  VW() { return window.innerWidth / this.Z(); }
+  VH() { return window.innerHeight / this.Z(); }
+  home() { return { x: this.VW() - 76 - Math.min(28, this.VW() * 0.03), y: this.VH() - 100 - 16 }; }
+  clampP(p) { return { x: Math.max(8, Math.min(this.VW() - 84, p.x)), y: Math.max(80, Math.min(this.VH() - 108, p.y)) }; }
+  moveTo(p, then) {
+    p = this.clampP(p);
+    const cur = this.state.pos || this.home();
+    const dist = Math.hypot(p.x - cur.x, p.y - cur.y);
+    if (dist < 4) { then && then(); return; }
+    const dur = Math.min(2.6, Math.max(0.5, dist / 650));
+    clearTimeout(this.mt);
+    this.setState({ pos: p, running: true, dur, dir: p.x < cur.x ? -1 : 1 });
+    this.mt = setTimeout(() => { this.setState({ running: false }); then && then(); }, dur * 1000);
+  }
+  spot() {
+    this.side = !this.side;
+    const vw = this.VW(), vh = this.VH();
+    const x = this.side ? 16 + Math.random() * vw * 0.15 : vw - 92 - Math.random() * vw * 0.15;
+    return { x, y: vh * (0.5 + Math.random() * 0.3) };
+  }
+  speak(text) {
+    const ss = window.speechSynthesis;
+    if (!ss || !this.voiceOk || !(this.props.voice ?? true) || document.visibilityState !== 'visible') return false;
+    if (ss.speaking) return false;
+    const u = new SpeechSynthesisUtterance(text);
+    const vs = ss.getVoices();
+    u.voice = vs.find(v => /Google UK English Male/i.test(v.name)) || vs.find(v => /^en/i.test(v.lang) && /male|daniel|fred|alex|david/i.test(v.name)) || vs.find(v => /^en/i.test(v.lang)) || null;
+    u.pitch = 0.2; u.rate = 1.05; u.volume = 0.9;
+    u.onstart = () => this.setState({ talk: true, hop: true });
+    u.onboundary = () => { this.setState({ hop: false }); };
+    u.onend = () => this.setState({ talk: false, hop: false });
+    ss.cancel(); ss.speak(u);
+    return true;
+  }
+  componentDidMount() {
+    this.setState({ pos: this.home() });
+    this.voiceOk = false; this.voiceCount = 0;
+    this.unlockVoice = () => { if (!this.voiceOk) { this.voiceOk = true; if (window.speechSynthesis) window.speechSynthesis.getVoices(); } };
+    ['pointerdown', 'keydown', 'touchstart'].forEach(ev => window.addEventListener(ev, this.unlockVoice, { passive: true }));
+    const lines = ["Hey! What's up? Need any help?", "Psst. I'm Tiq. Want me to show you around?", "Got a question? Just tap me. I don't bite. I don't even have teeth.", "Need help? I can book a call for you in ten seconds."];
+    const checkIn = () => {
+      if (this.voiceCount >= 3) return;
+      if (!this.state.open && this.speak(lines[this.voiceCount % lines.length])) this.voiceCount++;
+      this.voiceT = setTimeout(checkIn, 55000);
+    };
+    this.voiceT = setTimeout(checkIn, 20000);
+    this.onResizeBot = () => this.setState(s => ({ pos: this.clampP(s.pos || this.home()) }));
+    window.addEventListener('resize', this.onResizeBot);
+    this.wanderIv = setInterval(() => {
+      if (this.state.open || this.state.bubble || this.state.running) return;
+      const roll = Math.random();
+      if (roll < 0.6) { this.setState({ hop: true }); setTimeout(() => this.setState({ hop: false }), 450); return; }
+      const vw = this.VW(), vh = this.VH();
+      this.moveTo({ x: 16 + Math.random() * (vw - 120), y: vh * (0.35 + Math.random() * 0.5) });
+    }, 30000);
+    this.onMove = (e) => {
+      if (this.raf) return;
+      this.raf = requestAnimationFrame(() => {
+        this.raf = null;
+        const pp = this.state.pos || this.home(); const cx = pp.x + 38, cy = pp.y + 40;
+        const dx = e.clientX - cx, dy = e.clientY - cy, d = Math.hypot(dx, dy) || 1;
+        this.setState({ eye: { x: (dx / d) * 4, y: (dy / d) * 3 } });
+        this.lastAct = Date.now();
+      });
+    };
+    window.addEventListener('pointermove', this.onMove, { passive: true });
+    this.blinkIv = setInterval(() => { this.setState({ blink: true }); setTimeout(() => this.setState({ blink: false }), 140); }, 3800);
+    this.lastAct = Date.now(); this.lastY = window.scrollY; this.lastT = Date.now();
+    this.onScroll = () => {
+      const now = Date.now(), dy = Math.abs(window.scrollY - this.lastY), dt = now - this.lastT || 1;
+      if (dy / dt > 9 && !this.seen.fast) { this.seen.fast = 1; this.say('Whoa! Speed reading mode activated.', 'wow'); }
+      this.lastY = window.scrollY; this.lastT = now; this.lastAct = now;
+    };
+    window.addEventListener('scroll', this.onScroll, { passive: true });
+    this.idleIv = setInterval(() => {
+      if (!this.state.open && Date.now() - this.lastAct > 60000) {
+        this.lastAct = Date.now();
+        const idle = ['Still there? I automated your coffee. Kidding. For now.', 'I just counted every pixel on this page. 100% simple.', 'Psst. Tap me. I know things.', 'I tried to automate my own job. It worked. Now I just chat.'];
+        this.say(idle[Math.floor(Math.random() * idle.length)], 'wink');
+      }
+    }, 5000);
+    const quips = {
+      '01 Hero': "Hi! I'm Tiq. I turn messy spreadsheets into calm ones.",
+      '02 Explainer': "Press play. It's 60 seconds. I've watched it 4,000 times.",
+      '02 Suite': 'Go on, change the brand colour. I won\'t tell anyone.',
+      '03 What we do': 'If AI can do it, we set it up. If it can\'t, we make it.',
+      '04 Problems': 'Click a problem. I love problems. Solving them, I mean.',
+      '05 How it works': 'Understand. Simplify. Scale. I am stuck on scale. Forever.',
+      '06 Pricing': 'One quote. No packages. No surprises. I checked twice.',
+      '07 About': 'Built with the foundation of Stratton. Solid roots.',
+      '08 Contact': 'This is where humans talk to humans. Very retro. I love it.'
+    };
+    if ('IntersectionObserver' in window) {
+      this.io = new IntersectionObserver((ents) => ents.forEach(en => {
+        const k = en.target.getAttribute('data-screen-label');
+        if (en.isIntersecting && quips[k] && !this.seen[k] && (this.props.chatty ?? true) && !this.state.open) { this.seen[k] = 1; this.moveTo(this.spot(), () => this.say(quips[k])); }
+      }), { threshold: 0.45 });
+      setTimeout(() => document.querySelectorAll('[data-screen-label]').forEach(el => this.io.observe(el)), 2500);
+    }
+  }
+  componentWillUnmount() { clearTimeout(this.voiceT); ['pointerdown', 'keydown', 'touchstart'].forEach(ev => window.removeEventListener(ev, this.unlockVoice)); if (window.speechSynthesis) window.speechSynthesis.cancel(); clearInterval(this.wanderIv); clearTimeout(this.mt); window.removeEventListener('resize', this.onResizeBot); window.removeEventListener('pointermove', this.onMove); window.removeEventListener('scroll', this.onScroll); clearInterval(this.blinkIv); clearInterval(this.idleIv); clearTimeout(this.bt); if (this.io) this.io.disconnect(); }
+  componentDidUpdate() { const el = this.listRef.current; if (el) el.scrollTop = el.scrollHeight; }
+
+  say(text, mood) {
+    if (this.state.open) return;
+    const now = Date.now(); if (this.lastSay && now - this.lastSay < 20000) return; this.sayCount = (this.sayCount || 0) + 1; if (this.sayCount > 4) return; this.lastSay = now;
+    clearTimeout(this.bt);
+    this.setState({ bubble: text, talk: true, mood: mood || 'happy' });
+    setTimeout(() => this.setState({ talk: false }), 1600);
+    this.bt = setTimeout(() => this.setState({ bubble: '' }), 4500);
+  }
+
+  kb(q) {
+    const t = q.toLowerCase();
+    const has = (...w) => w.some(x => t.includes(x));
+    if (has('joke', 'funny', 'laugh')) { const j = ['Why did the spreadsheet see a therapist? Too many issues in its cells.', 'I asked Excel out. It said we had no common formulas.', 'My favourite exercise? Running automations.']; return j[Math.floor(Math.random() * j.length)]; }
+    if (has('price', 'cost', 'pricing', 'quote', 'fee', 'how much', 'aed')) return 'One quotation for one custom application, built for you and white labelled in your brand. Paid once. Then a small yearly maintenance fee. No packages, no surprises.';
+    if (has('chatbot', 'whatsapp', 'bot', 'instagram')) return 'Yes, we build AI chatbots like me, but for your customers. On WhatsApp, Instagram and your website. They answer, book and qualify leads. I am still the better looking one.';
+    if (has('social', 'video', 'content', 'reel', 'post', 'marketing')) return 'We set up social media on autopilot: AI edits your videos into reels, writes captions, schedules posts and replies to comments. All connected to your accounts.';
+    if (has('crm', 'erp', 'excel', 'dashboard', 'suite', 'invoice', 'finance')) return 'Your CRM, finance, chats, Excel and dashboards in one custom suite. One login, one source of truth, AI on top to forecast and suggest what to improve.';
+    if (has('long', 'time', 'weeks', 'fast', 'when')) return 'Most systems go live in 6 to 10 weeks. Faster than it takes me to finish a sentence. Okay, not that fast.';
+    if (has('stratton', 'founder', 'team', 'who', 'about', 'ali', 'muneez', 'waseem', 'sabith')) return 'STRATTIQ is built with the foundation of Stratton, a Dubai family office founded in 2019 by Ali Hussain. The founding team: Ali Hussain, Muneez Ahmed (CEO), Waseem Arshad (CSO) and Sabith Muhammed (CTO).';
+    if (has('secure', 'security', 'data', 'privacy', 'safe')) return 'Your data stays yours. Each client is isolated, encrypted and access controlled. We follow UAE data protection rules.';
+    if (has('contact', 'call', 'book', 'email', 'talk', 'meet', 'human')) { setTimeout(() => { const el = document.getElementById('contact'); if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 20, behavior: 'smooth' }); }, 900); return 'Book a 30 minute discovery call at hello@strattiq.com. I will scroll you there. Humans are nicer in person.'; }
+    if (has('what', 'do you', 'strattiq', 'service', 'help')) return 'We understand how your business really works, then use automation and AI to make it simple and scalable. One service, custom built for every business.';
+    if (has('hello', 'hi', 'hey', 'salam')) return 'Hello! Tell me what is hard in your business and I will tell you how we would make it easy.';
+    if (has('robot', 'human', 'real', 'alive', 'tiq')) return 'I am Tiq, 100% AI, 0% coffee. Built from the STRATTIQ logo, which is why I am so square.';
+    return "Good question. Honestly, that one needs a human. Book a quick call at hello@strattiq.com and the team will help. I'll keep the seat warm.";
+  }
+
+  async ask(q) {
+    q = (q || '').trim(); if (!q || this.state.typing) return;
+    this.setState(s => ({ msgs: [...s.msgs, { who: 'me', text: q }], draft: '', typing: true }));
+    let ans = null;
+    try {
+      if (window.claude && window.claude.complete) {
+        const ctx = 'You are Tiq, the playful AI assistant robot on the STRATTIQ website. STRATTIQ is a Dubai AI consultancy built with the foundation of Stratton (family office since 2019, founded by Ali Hussain). It offers ONE custom built service: understand the business, then build one white labelled custom suite (CRM, finance, chats, Excel, dashboards) with AI: chatbots, agents, social media autopilot, AI video and content, integrations, workflows, documents, forecasts. Pricing: one quotation, paid once, plus a small yearly maintenance fee. Go live in 6 to 10 weeks. Team: Ali Hussain (Investor and Advisor), Muneez Ahmed (CEO), Waseem Arshad (CSO), Sabith Muhammed (CTO). Contact hello@strattiq.com. Reply in max 2 short sentences, friendly and a little funny. Never use dashes. Question: ';
+        ans = await Promise.race([window.claude.complete(ctx + q), new Promise((_, r) => setTimeout(() => r(), 8000))]);
+      }
+    } catch (e) { ans = null; }
+    if (!ans) { await new Promise(r => setTimeout(r, 700 + Math.random() * 500)); ans = this.kb(q); }
+    ans = String(ans).replace(/[\u2013\u2014]/g, ',');
+    this.setState(s => ({ msgs: [...s.msgs, { who: 'bot', text: ans }], typing: false, talk: true }));
+    setTimeout(() => this.setState({ talk: false }), 1400);
+  }
+
+  renderVals() {
+    const { open, msgs, draft, typing, bubble, eye, blink, talk, spin, mood, running, dur, dir, hop } = this.state;
+    const pos = this.state.pos || { x: -200, y: -200 };
+    const vw = typeof window !== 'undefined' ? this.VW() : 1200;
+    const onRight = pos.x > vw / 2;
+    const leg = (side) => ({ position: 'absolute', bottom: 0, left: side === 'L' ? 22 : 44, width: 6, height: 14, background: '#F2F5F5', transformOrigin: '50% 0', animation: running ? (side === 'L' ? 'tiqLegA .28s linear infinite' : 'tiqLegB .28s linear infinite') : 'none' });
+    const eyeBase = { position: 'absolute', top: 26, width: 10, height: blink ? 2 : (mood === 'wow' ? 14 : 12), background: '#2EC4B6', transition: 'height .08s, transform .12s', transform: `translate(${eye.x}px, ${eye.y + (blink ? 5 : 0)}px)`, boxShadow: '0 0 10px rgba(46,196,182,0.8)' };
+    return {
+      open, typing, draft, listRef: this.listRef,
+      msgs: msgs.map(m => ({ text: m.text, style: m.who === 'me'
+        ? { alignSelf: 'flex-end', maxWidth: '82%', background: '#2EC4B6', color: '#0F1416', padding: '12px 14px', fontSize: 15, lineHeight: 1.45, fontWeight: 600 }
+        : { alignSelf: 'flex-start', maxWidth: '88%', background: '#151D20', border: '1px solid #2E3638', color: '#F2F5F5', padding: '12px 14px', fontSize: 15, lineHeight: 1.5 } })),
+      chips: ['What do you do?', 'Pricing?', 'Tell me a joke', 'Book a call'].map(l => ({ label: l, ask: () => this.ask(l) })),
+      bubble, showBubble: !!bubble && !open,
+      toggle: () => { const o = !this.state.open; this.setState({ open: o, bubble: '' }); if (o) this.moveTo(this.home()); },
+      poke: () => {
+        const now = Date.now(); this.pokes = (this.pokes || []).filter(t => now - t < 1200); this.pokes.push(now);
+        if (this.pokes.length >= 3) { this.pokes = []; this.lastSay = 0; this.setState(s => ({ spin: s.spin + 360, open: false })); this.say('Wheee! Okay, okay. I am working, I promise.', 'wow'); return; }
+        const o = !this.state.open; this.setState({ open: o, bubble: '' }); if (o) this.moveTo(this.home());
+      },
+      onDraft: (e) => this.setState({ draft: e.target.value }),
+      submit: (e) => { e.preventDefault(); this.ask(this.state.draft); },
+      wrapStyle: { position: 'fixed', left: 0, top: 0, zIndex: 60, transform: `translate(${pos.x}px, ${pos.y}px)`, transition: `transform ${dur}s cubic-bezier(.45,.05,.4,1)`, fontFamily: 'Archivo, sans-serif' },
+      bobStyle: { position: 'absolute', inset: 0, animation: running ? 'none' : 'tiqBob 3s ease-in-out infinite', transform: hop ? 'translateY(-34px)' : (running ? `rotate(${dir * 8}deg)` : 'none'), transition: 'transform .22s ease-out' },
+      botBtnStyle: { position: 'relative', width: 76, height: 100, background: 'transparent', border: 'none', padding: 0, cursor: 'pointer', display: 'block', transform: vw < 640 ? 'scale(0.5)' : vw < 1024 ? 'scale(0.6)' : 'scale(0.66)', transformOrigin: 'bottom right' },
+      bubbleStyle: { position: 'absolute', bottom: vw < 640 ? 58 : vw < 1024 ? 68 : 74, [onRight ? 'right' : 'left']: 0, width: 'max-content', maxWidth: Math.min(220, vw - 40), background: '#F2F5F5', color: '#0F1416', padding: '9px 12px', fontSize: vw < 640 ? 12 : 13, lineHeight: 1.4, fontWeight: 600, boxShadow: '4px 4px 0 #2EC4B6', cursor: 'pointer', animation: 'tiqPop .3s ease-out' },
+      legL: leg('L'), legR: leg('R'),
+      bodyStyle: { position: 'absolute', left: 6, right: 6, bottom: 16, height: 64, transform: `rotate(${spin}deg) scaleX(${running ? dir : 1})`, transition: 'transform .8s cubic-bezier(.3,1.4,.5,1)' },
+      eyeL: { ...eyeBase, left: 16 },
+      eyeR: { ...eyeBase, left: 38 },
+      mouth: { position: 'absolute', left: 24, top: 46, width: talk ? 16 : 14, height: talk ? 6 : 2, background: '#F2F5F5', transition: 'all .15s', animation: talk ? 'tiqPulse .25s infinite' : 'none' },
+      tail: { position: 'absolute', right: -12, bottom: -12, width: 16, height: 16, background: '#2EC4B6', transform: talk ? 'rotate(18deg)' : 'none', transition: 'transform .2s' }
+    };
+  }
+}
+</script>
+</body>
+</html>

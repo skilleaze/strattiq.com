@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
+<div onClick="{{ close }}" style="{{ backdropStyle }}">
+  <div role="dialog" aria-modal="true" aria-label="Book a discovery call" onClick="{{ stop }}" style="position: relative; width: 100%; max-width: 1000px; max-height: 100%; overflow-y: auto; background: #0F1416; color: #F2F5F5; border: 2px solid #2E3638; box-shadow: inset 0 4px 0 #2EC4B6, 0 40px 100px rgba(0,0,0,0.55); display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); box-sizing: border-box;">
+
+    <button onClick="{{ close }}" aria-label="Close" style="position: absolute; right: 12px; top: 14px; z-index: 2; width: 44px; height: 44px; background: transparent; border: 2px solid #2E3638; color: #F2F5F5; display: flex; align-items: center; justify-content: center; cursor: pointer; padding: 0;" style-hover="border-color: #2EC4B6; color: #2EC4B6;">
+      <svg viewBox="0 0 24 24" style="width: 20px; height: 20px;" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M18 6L6 18M6 6l12 12"></path></svg>
+    </button>
+
+    <div style="background: #1A2225; padding: clamp(28px, 4vw, 44px); display: flex; flex-direction: column; gap: 28px;">
+      <svg viewBox="0 0 553 79" style="width: 130px; height: auto; display: block;"><g transform="scale(0.7895)"><path fill-rule="evenodd" fill="#F2F5F5" d="M18 0H58A18 18 0 0 1 76 18V76H18A18 18 0 0 1 0 58V18A18 18 0 0 1 18 0Z M20 16H56A4 4 0 0 1 60 20V60H20A4 4 0 0 1 16 56V20A4 4 0 0 1 20 16Z"></path><rect x="76" y="76" width="24" height="24" fill="#2EC4B6"></rect></g><g transform="translate(102.9 0)"><text x="0" y="55" textLength="450" lengthAdjust="spacing" fill="#F2F5F5" style="font-family: Orbitron, sans-serif; font-weight: 600; font-size: 69.4px;">STRATTIQ</text></g></svg>
+      <div style="display: flex; flex-direction: column; gap: 14px;">
+        <span style="font-size: 13px; letter-spacing: 0.16em; text-transform: uppercase; color: #2EC4B6; font-weight: 700;">Free · No obligation</span>
+        <h2 style="font-size: clamp(32px, 4vw, 44px); font-weight: 800; letter-spacing: -0.035em; line-height: 1; margin: 0;">Book a discovery call</h2>
+        <p style="font-size: 16px; line-height: 1.55; color: #C6CED0; margin: 0; max-width: 34ch;">Tell us how your business works. We listen, then show you how it could be simple.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; border-top: 2px solid #2E3638;">
+        <div style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 2px solid #2E3638; font-size: 15px;"><svg viewBox="0 0 24 24" style="width: 20px; height: 20px; flex: none; color: #2EC4B6;" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M12 7v5l3 2"></path></svg>30 minutes</div>
+        <div style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 2px solid #2E3638; font-size: 15px;"><svg viewBox="0 0 24 24" style="width: 20px; height: 20px; flex: none; color: #2EC4B6;" fill="none" stroke="currentColor" stroke-width="2"><path d="M15 10l5-3v10l-5-3M3 6h12v12H3z"></path></svg>Online, phone or in person</div>
+        <div style="display: flex; align-items: center; gap: 14px; padding: 14px 0; border-bottom: 2px solid #2E3638; font-size: 15px;"><svg viewBox="0 0 24 24" style="width: 20px; height: 20px; flex: none; color: #2EC4B6;" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="9"></circle><path d="M3 12h18M12 3a14 14 0 0 1 0 18M12 3a14 14 0 0 0 0 18"></path></svg>Dubai time (GST)</div>
+      </div>
+      <sc-if value="{{ hasPick }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 6px; padding: 18px; background: #0F1416; box-shadow: inset 4px 0 0 #2EC4B6;">
+          <span style="font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #A3ADB0; font-weight: 700;">Your call</span>
+          <strong style="font-size: 18px;">{{ pickDate }}</strong>
+          <span style="font-size: 16px; color: #2EC4B6; font-weight: 700;">{{ pickTime }}</span>
+          <sc-if value="{{ showLocal }}" hint-placeholder-val="{{ false }}"><span style="font-size: 13px; color: #A3ADB0;">{{ localTime }}</span></sc-if>
+        </div>
+      </sc-if>
+    </div>
+
+    <div style="padding: clamp(28px, 4vw, 44px); padding-top: clamp(64px, 6vw, 72px); display: flex; flex-direction: column; gap: 24px; min-width: 0;">
+
+      <sc-if value="{{ step0 }}" hint-placeholder-val="{{ true }}">
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <span style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #A3ADB0; font-weight: 700;">1 · Pick a day</span>
+          <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(78px, 1fr)); gap: 6px;">
+            <sc-for list="{{ days }}" as="d" hint-placeholder-count="10">
+              <button onClick="{{ d.pick }}" style="{{ d.style }}" style-hover="box-shadow: inset 0 0 0 2px #2EC4B6;">
+                <span style="font-size: 12px; letter-spacing: 0.1em; text-transform: uppercase; font-weight: 700; opacity: 0.8;">{{ d.wd }}</span>
+                <span style="font-size: 24px; font-weight: 800; letter-spacing: -0.02em;">{{ d.num }}</span>
+                <span style="font-size: 12px; opacity: 0.8;">{{ d.mon }}</span>
+              </button>
+            </sc-for>
+          </div>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 14px;">
+          <span style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #A3ADB0; font-weight: 700;">2 · Pick a time</span>
+          <sc-if value="{{ noDay }}" hint-placeholder-val="{{ true }}">
+            <div style="padding: 22px; border: 2px dashed #2E3638; color: #A3ADB0; font-size: 15px;">Choose a day first.</div>
+          </sc-if>
+          <sc-if value="{{ hasDay }}" hint-placeholder-val="{{ false }}">
+            <div style="display: grid; grid-template-columns: repeat(auto-fill, minmax(96px, 1fr)); gap: 8px;">
+              <sc-for list="{{ times }}" as="t" hint-placeholder-count="8">
+                <button onClick="{{ t.pick }}" style="{{ t.style }}" style-hover="border-color: #2EC4B6;">{{ t.label }}</button>
+              </sc-for>
+            </div>
+          </sc-if>
+        </div>
+        <button onClick="{{ next }}" disabled="{{ cantNext }}" style="{{ nextStyle }}">Continue</button>
+      </sc-if>
+
+      <sc-if value="{{ step1 }}" hint-placeholder-val="{{ false }}">
+        <button onClick="{{ back }}" style="align-self: flex-start; background: none; border: none; color: #2EC4B6; font: 700 15px Archivo, sans-serif; padding: 0; cursor: pointer; display: flex; align-items: center; gap: 8px;">
+          <svg viewBox="0 0 24 24" style="width: 18px; height: 18px;" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="square"><path d="M15 18l-6-6 6-6"></path></svg>Change time
+        </button>
+        <span style="font-size: 13px; letter-spacing: 0.14em; text-transform: uppercase; color: #A3ADB0; font-weight: 700;">3 · Your details</span>
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); gap: 14px;">
+          <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600; color: #C6CED0;">Full name<input value="{{ name }}" onChange="{{ onName }}" autoComplete="name" style="background: #0F1416; border: 2px solid #2E3638; color: #F2F5F5; padding: 14px; font: 16px Archivo, sans-serif; border-radius: 0; outline: none;" style-focus="border-color: #2EC4B6;"></label>
+          <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600; color: #C6CED0;">Email<input type="email" value="{{ email }}" onChange="{{ onEmail }}" autoComplete="email" style="background: #0F1416; border: 2px solid #2E3638; color: #F2F5F5; padding: 14px; font: 16px Archivo, sans-serif; border-radius: 0; outline: none;" style-focus="border-color: #2EC4B6;"></label>
+          <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600; color: #C6CED0;">Phone / WhatsApp<input type="tel" value="{{ phone }}" onChange="{{ onPhone }}" autoComplete="tel" placeholder="+971" style="background: #0F1416; border: 2px solid #2E3638; color: #F2F5F5; padding: 14px; font: 16px Archivo, sans-serif; border-radius: 0; outline: none;" style-focus="border-color: #2EC4B6;"></label>
+          <label style="display: flex; flex-direction: column; gap: 8px; font-size: 14px; font-weight: 600; color: #C6CED0;">Company name<input value="{{ company }}" onChange="{{ onCompany }}" autoComplete="organization" style="background: #0F1416; border: 2px solid #2E3638; color: #F2F5F5; padding: 14px; font: 16px Archivo, sans-serif; border-radius: 0; outline: none;" style-focus="border-color: #2EC4B6;"></label>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 10px;">
+          <span style="font-size: 14px; font-weight: 600; color: #C6CED0;">How would you like to meet?</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <sc-for list="{{ types }}" as="m" hint-placeholder-count="5">
+              <button onClick="{{ m.pick }}" style="{{ m.style }}" style-hover="border-color: #2EC4B6;">{{ m.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+        <sc-if value="{{ hasError }}" hint-placeholder-val="{{ false }}">
+          <div role="alert" style="padding: 14px 16px; background: #2A1A1A; box-shadow: inset 4px 0 0 #FF6B5A; color: #FFD2CC; font-size: 15px;">{{ error }}</div>
+        </sc-if>
+        <button onClick="{{ submit }}" disabled="{{ sending }}" style="{{ submitStyle }}">{{ submitLabel }}</button>
+        <span style="font-size: 13px; color: #A3ADB0;">We only use your details to arrange this call.</span>
+      </sc-if>
+
+      <sc-if value="{{ step2 }}" hint-placeholder-val="{{ false }}">
+        <div style="display: flex; flex-direction: column; gap: 22px; justify-content: center; flex: 1;">
+          <div style="position: relative; width: 64px; height: 64px;">
+            <span style="position: absolute; left: 0; top: 0; width: 48px; height: 48px; border: 10px solid #F2F5F5; border-radius: 14px 14px 0 14px; box-sizing: border-box;"></span>
+            <span style="position: absolute; left: 48px; top: 48px; width: 16px; height: 16px; background: #2EC4B6;"></span>
+          </div>
+          <h3 style="font-size: clamp(36px, 5vw, 52px); font-weight: 800; letter-spacing: -0.04em; line-height: 0.95; margin: 0;">You're booked, <span style="color: #2EC4B6;">{{ firstName }}.</span></h3>
+          <p style="font-size: 17px; line-height: 1.55; color: #C6CED0; margin: 0;">{{ doneLine }}</p>
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="{{ gcal }}" target="_blank" rel="noopener" style="background: #2EC4B6; color: #0F1416; text-decoration: none; font-weight: 700; font-size: 16px; padding: 16px 40px 16px 18px;" style-hover="background: #5CD1C6; color: #0F1416;">Add to Google Calendar</a>
+            <button onClick="{{ close }}" style="background: transparent; border: 2px solid #475154; color: #F2F5F5; font: 700 16px Archivo, sans-serif; padding: 14px 40px 14px 18px; cursor: pointer; text-align: left;" style-hover="border-color: #2EC4B6;">Done</button>
+          </div>
+        </div>
+      </sc-if>
+    </div>
+  </div>
+</div>
+</sc-if>
+</x-dc>
+<script type="text/x-dc" data-dc-script>
+class Component extends DCLogic {
+  CFG = {
+    service: 'service_86uyza5',
+    publicKey: 'lTV0u04y5v--ravFP',
+    leadTemplate: 'template_5gxv9pv',
+    thanksTemplate: 'template_clihqu8',
+    notifyEmail: 'strattiq.com@gmail.com',
+    days: [1, 2, 3, 4, 5], startMin: 600, endMin: 1080, slot: 30, rangeDays: 14, leadMin: 60,
+    types: ['Google Meet', 'Zoom', 'Microsoft Teams', 'Phone call', 'In person, Dubai office'],
+  };
+  state = { open: false, step: 0, day: null, time: null, mtype: 'Google Meet', name: '', email: '', phone: '', company: '', sending: false, error: '', w: typeof window !== 'undefined' ? window.innerWidth : 1200 };
+
+  componentDidMount() {
+    this.onOpen = () => { document.body.style.overflow = 'hidden'; document.documentElement.style.overflow = 'hidden'; this.setState({ open: true, step: 0, error: '', sending: false }); };
+    this.onKey = (e) => { if (e.key === 'Escape' && this.state.open) this.close(); };
+    this.onResize = () => this.setState({ w: window.innerWidth });
+    window.addEventListener('stq-open-booking', this.onOpen);
+    window.addEventListener('keydown', this.onKey);
+    window.addEventListener('resize', this.onResize);
+    if (location.hash === '#book') this.onOpen();
+  }
+  componentWillUnmount() {
+    window.removeEventListener('stq-open-booking', this.onOpen);
+    window.removeEventListener('keydown', this.onKey);
+    window.removeEventListener('resize', this.onResize);
+    document.body.style.overflow = ''; document.documentElement.style.overflow = '';
+  }
+
+  close = () => { document.body.style.overflow = ''; document.documentElement.style.overflow = ''; this.setState({ open: false }); if (this.state.step === 2) this.setState({ step: 0, day: null, time: null }); };
+  dubaiNow() { const n = new Date(); return new Date(n.getTime() + (n.getTimezoneOffset() + 240) * 60000); }
+  fmtTime(m) { const h = Math.floor(m / 60), mm = m % 60, ap = h >= 12 ? 'PM' : 'AM'; return ((h + 11) % 12 + 1) + ':' + String(mm).padStart(2, '0') + ' ' + ap; }
+  dayList() {
+    const C = this.CFG, now = this.dubaiNow(), nowMin = now.getHours() * 60 + now.getMinutes(), out = [];
+    for (let i = 0; i < C.rangeDays; i++) {
+      const d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
+      if (!C.days.includes(d.getDay())) continue;
+      const slots = [];
+      for (let m = C.startMin; m + C.slot <= C.endMin; m += C.slot) if (i > 0 || m >= nowMin + C.leadMin) slots.push(m);
+      if (slots.length) out.push({ key: d.toDateString(), d, slots });
+    }
+    return out;
+  }
+  utcStamp(d, m) { const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), 0, m - 240)); return t.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}/, ''); }
+  localLabel(d, m) {
+    const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate(), 0, m - 240));
+    return 'Your time: ' + t.toLocaleString('en-GB', { weekday: 'short', day: 'numeric', month: 'short', hour: 'numeric', minute: '2-digit', hour12: true });
+  }
+
+  async send(template, params) {
+    const r = await fetch('https://api.emailjs.com/api/v1.0/email/send', {
+      method: 'POST', headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ service_id: this.CFG.service, template_id: template, user_id: this.CFG.publicKey, template_params: params }),
+    });
+    if (!r.ok) throw new Error(await r.text());
+  }
+
+  submit = async () => {
+    const s = this.state;
+    if (!s.name.trim() || !s.email.trim() || !s.phone.trim() || !s.company.trim()) return this.setState({ error: 'Please fill in all four fields.' });
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(s.email.trim())) return this.setState({ error: 'Please enter a valid email address.' });
+    const day = this.dayList().find(x => x.key === s.day);
+    if (!day || s.time == null) return this.setState({ step: 0, error: '' });
+    const date = day.d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+    const time = this.fmtTime(s.time) + ' to ' + this.fmtTime(s.time + this.CFG.slot) + ' (Dubai time)';
+    const p = {
+      name: s.name.trim(), first_name: s.name.trim().split(' ')[0], email: s.email.trim(), phone: s.phone.trim(), company: s.company.trim(),
+      meeting_type: s.mtype, date, time, duration: '30 minutes', local_time: this.localLabel(day.d, s.time),
+      calendar_link: this.gcalLink(day, s), reply_to: s.email.trim(),
+    };
+    this.setState({ sending: true, error: '' });
+    try {
+      await this.send(this.CFG.leadTemplate, { ...p, to_email: this.CFG.notifyEmail });
+      await this.send(this.CFG.thanksTemplate, { ...p, to_email: p.email, reply_to: this.CFG.notifyEmail });
+      this.setState({ sending: false, step: 2 });
+    } catch (e) {
+      console.warn('Booking email failed', e);
+      this.setState({ sending: false, error: 'Something went wrong. Please try again, or email hello@strattiq.com.' });
+    }
+  };
+  gcalLink(day, s) {
+    const start = this.utcStamp(day.d, s.time), end = this.utcStamp(day.d, s.time + this.CFG.slot);
+    const q = new URLSearchParams({ action: 'TEMPLATE', text: 'STRATTIQ discovery call', dates: start + '/' + end, details: 'Discovery call with STRATTIQ (' + s.mtype + '). Questions: hello@strattiq.com', location: s.mtype });
+    return 'https://calendar.google.com/calendar/render?' + q.toString();
+  }
+
+  renderVals() {
+    const s = this.state, mobile = s.w < 640, list = this.dayList();
+    const day = list.find(x => x.key === s.day) || null;
+    const btnBase = { border: 'none', cursor: 'pointer', fontFamily: 'Archivo, sans-serif', padding: '14px 6px', display: 'flex', flexDirection: 'column', alignItems: 'center', gap: '2px', minHeight: '84px' };
+    const days = list.map(x => {
+      const on = x.key === s.day;
+      return {
+        wd: x.d.toLocaleDateString('en-GB', { weekday: 'short' }), num: x.d.getDate(), mon: x.d.toLocaleDateString('en-GB', { month: 'short' }),
+        style: { ...btnBase, background: on ? '#2EC4B6' : '#0F1416', color: on ? '#0F1416' : '#F2F5F5', boxShadow: on ? 'none' : 'inset 0 0 0 2px #2E3638' },
+        pick: () => this.setState({ day: x.key, time: day && day.key === x.key ? s.time : null }),
+      };
+    });
+    const times = day ? day.slots.map(m => {
+      const on = m === s.time;
+      return { label: this.fmtTime(m), style: { background: on ? '#2EC4B6' : 'transparent', color: on ? '#0F1416' : '#F2F5F5', border: '2px solid ' + (on ? '#2EC4B6' : '#2E3638'), font: '700 15px Archivo, sans-serif', padding: '12px 8px', minHeight: '46px', cursor: 'pointer' }, pick: () => this.setState({ time: m }) };
+    }) : [];
+    const types = this.CFG.types.map(t => {
+      const on = t === s.mtype;
+      return { label: t, style: { background: on ? '#F2F5F5' : 'transparent', color: on ? '#0F1416' : '#F2F5F5', border: '2px solid ' + (on ? '#F2F5F5' : '#2E3638'), font: '600 14px Archivo, sans-serif', padding: '10px 14px', minHeight: '44px', cursor: 'pointer' }, pick: () => this.setState({ mtype: t }) };
+    });
+    const cantNext = !(day && s.time != null);
+    const cta = (dis) => ({ alignSelf: 'stretch', background: dis ? '#2E3638' : '#2EC4B6', color: dis ? '#A3ADB0' : '#0F1416', border: 'none', font: '700 17px Archivo, sans-serif', padding: '18px 22px', textAlign: 'left', cursor: dis ? 'not-allowed' : 'pointer', minHeight: '56px' });
+    const hasPick = !!(day && s.time != null);
+    const localDiff = new Date().getTimezoneOffset() !== -240;
+    const first = s.name.trim().split(' ')[0] || 'there';
+    const pickDate = day ? day.d.toLocaleDateString('en-GB', { weekday: 'long', day: 'numeric', month: 'long' }) : '';
+    return {
+      open: s.open,
+      backdropStyle: { position: 'fixed', inset: 0, zIndex: 1000, background: 'rgba(5,8,9,0.8)', backdropFilter: 'blur(6px)', WebkitBackdropFilter: 'blur(6px)', display: 'flex', alignItems: 'center', justifyContent: 'center', padding: mobile ? 0 : 24, boxSizing: 'border-box', fontFamily: 'Archivo, sans-serif' },
+      stop: (e) => e.stopPropagation(), close: this.close,
+      step0: s.step === 0, step1: s.step === 1, step2: s.step === 2,
+      days, times, types, noDay: !day, hasDay: !!day,
+      cantNext, nextStyle: cta(cantNext), next: () => !cantNext && this.setState({ step: 1 }), back: () => this.setState({ step: 0, error: '' }),
+      hasPick, pickDate, pickTime: hasPick ? this.fmtTime(s.time) + ' to ' + this.fmtTime(s.time + this.CFG.slot) + ' GST' : '',
+      showLocal: hasPick && localDiff, localTime: hasPick ? this.localLabel(day.d, s.time) : '',
+      name: s.name, email: s.email, phone: s.phone, company: s.company,
+      onName: (e) => this.setState({ name: e.target.value }), onEmail: (e) => this.setState({ email: e.target.value }),
+      onPhone: (e) => this.setState({ phone: e.target.value }), onCompany: (e) => this.setState({ company: e.target.value }),
+      hasError: !!s.error, error: s.error, sending: s.sending,
+      submit: this.submit, submitStyle: cta(s.sending), submitLabel: s.sending ? 'Booking your call...' : 'Confirm booking',
+      firstName: first, doneLine: 'Your call is set for ' + pickDate + ' at ' + (hasPick ? this.fmtTime(s.time) : '') + ' Dubai time, by ' + s.mtype + '. A confirmation is on its way to ' + s.email + '.',
+      gcal: hasPick ? this.gcalLink(day, s) : '#',
+    };
+  }
+}
+</script>
+</body>
+</html>

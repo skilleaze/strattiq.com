@@ -1,10 +1,11 @@
 # STRATTIQ website
 
-Complex business, made simple.
+Complex business, made simple. https://strattiq.com
 
-Single file site: `index.html` contains everything (styles, scripts, fonts link).
+Static site, no build step. Open with any static server:
 
-## Publish on GitHub Pages
-1. Create a repository and upload `index.html` to the root.
-2. Settings > Pages > Source: Deploy from a branch > `main` / root.
-3. Your site goes live at https://<username>.github.io/<repo>/
+```
+python3 -m http.server
+```
+
+Then visit http://localhost:8000. Full details for editing are in HANDOVER.md.
