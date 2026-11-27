@@ -22,7 +22,7 @@
 <div style="position: fixed; right: clamp(12px, 3vw, 28px); bottom: 124px; z-index: 61; display: flex; flex-direction: column; align-items: flex-end; gap: 14px; font-family: Archivo, sans-serif; color: #F2F5F5; pointer-events: none;">
 
   <sc-if value="{{ open }}" hint-placeholder-val="{{ false }}">
-    <div style="pointer-events: auto; width: min(380px, calc(100vw - 24px)); height: min(560px, calc(100vh - 140px)); background: rgba(10,15,17,0.96); backdrop-filter: blur(12px); border: 1px solid #2EC4B6; box-shadow: 0 0 60px rgba(46,196,182,0.25), 10px 10px 0 #2EC4B6; display: flex; flex-direction: column; animation: tiqPop .25s ease-out;">
+    <div style="pointer-events: auto; width: min(380px, calc(100vw - 24px)); height: min(560px, calc(100vh - 140px)); background: rgba(10,15,17,0.96); backdrop-filter: blur(12px); border: 1px solid #2EC4B6; box-shadow: 0 40px 100px -30px rgba(46,196,182,0.35), 0 30px 60px -20px rgba(0,0,0,0.7); display: flex; flex-direction: column; animation: tiqPop .25s ease-out;">
       <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 14px 14px 14px 18px; border-bottom: 1px solid #2E3638;">
         <div style="display: flex; align-items: center; gap: 12px;">
           <span style="width: 10px; height: 10px; background: #2EC4B6; animation: tiqPulse 1.6s ease-in-out infinite;"></span>
@@ -262,7 +262,7 @@ class Component extends DCLogic {
       wrapStyle: { position: 'fixed', left: 0, top: 0, zIndex: 60, transform: `translate(${pos.x}px, ${pos.y}px)`, transition: `transform ${dur}s cubic-bezier(.45,.05,.4,1)`, fontFamily: 'Archivo, sans-serif' },
       bobStyle: { position: 'absolute', inset: 0, animation: running ? 'none' : 'tiqBob 3s ease-in-out infinite', transform: hop ? 'translateY(-34px)' : (running ? `rotate(${dir * 8}deg)` : 'none'), transition: 'transform .22s ease-out' },
       botBtnStyle: { position: 'relative', width: 76, height: 100, background: 'transparent', border: 'none', padding: 0, cursor: 'pointer', display: 'block', transform: vw < 640 ? 'scale(0.5)' : vw < 1024 ? 'scale(0.6)' : 'scale(0.66)', transformOrigin: 'bottom right' },
-      bubbleStyle: { position: 'absolute', bottom: vw < 640 ? 58 : vw < 1024 ? 68 : 74, [onRight ? 'right' : 'left']: 0, width: 'max-content', maxWidth: Math.min(220, vw - 40), background: '#F2F5F5', color: '#0F1416', padding: '9px 12px', fontSize: vw < 640 ? 12 : 13, lineHeight: 1.4, fontWeight: 600, boxShadow: '4px 4px 0 #2EC4B6', cursor: 'pointer', animation: 'tiqPop .3s ease-out' },
+      bubbleStyle: { position: 'absolute', bottom: vw < 640 ? 58 : vw < 1024 ? 68 : 74, [onRight ? 'right' : 'left']: 0, width: 'max-content', maxWidth: Math.min(220, vw - 40), background: '#F2F5F5', color: '#0F1416', padding: '9px 12px', fontSize: vw < 640 ? 12 : 13, lineHeight: 1.4, boxShadow: 'inset 2px 0 0 #2EC4B6, 0 16px 36px -12px rgba(0,0,0,0.65)', fontWeight: 500, cursor: 'pointer', animation: 'tiqPop .3s ease-out' },
       legL: leg('L'), legR: leg('R'),
       bodyStyle: { position: 'absolute', left: 6, right: 6, bottom: 16, height: 64, transform: `rotate(${spin}deg) scaleX(${running ? dir : 1})`, transition: 'transform .8s cubic-bezier(.3,1.4,.5,1)' },
       eyeL: { ...eyeBase, left: 16 },
