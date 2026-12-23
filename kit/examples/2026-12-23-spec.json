@@ -1,0 +1,31 @@
+{"series": "WhatsEaze explained", "topic": "AI replies on WhatsApp, day and night", "slides": [
+ {"kind": "cover", "chip": "Part 1", "kicker": "WhatsEaze explained", "title": "A customer messages you at <em>11:42 pm.</em> Who answers?", "size": 92,
+  "sub": "Most businesses reply the next morning. By then the customer has bought from someone else.",
+  "chat": {"name": "Reem", "status": "online", "messages": [
+   {"from": "them", "text": "Hi, are you open tomorrow?", "time": "11:42 pm"},
+   {"from": "them", "text": "Can I book for 10 am?", "time": "11:42 pm"},
+   {"from": "ai", "text": "Hi Reem! Yes, 10 am is free. Shall I book it for you?", "time": "11:42 pm"}]}},
+ {"kind": "chat", "chip": "Part 1", "kicker": "What it does", "title": "Replies in seconds, in their <em>language</em>", "size": 64,
+  "points": ["Answers every chat, 24 hours a day", "Arabic, Hindi, Urdu, Tagalog and more", "Uses only the prices and facts you give it"],
+  "chat": {"name": "Omar K.", "status": "online", "messages": [
+   {"from": "them", "text": "هل التوصيل مجاني؟", "time": "9:05 pm"},
+   {"from": "ai", "text": "بالتأكيد! التوصيل مجاني فوق 100 درهم. أرسل لك القائمة؟", "time": "9:05 pm"},
+   {"from": "them", "voice": "0:09", "time": "9:06 pm"},
+   {"from": "ai", "voice": "0:12", "time": "9:06 pm"}]},
+  "note": "On Ultra it can even reply with a voice note in your own voice."},
+ {"kind": "chat", "chip": "Part 1", "kicker": "Why it feels human", "title": "It reads the whole chat <em>first</em>", "size": 64,
+  "points": ["If you already replied, it stays quiet", "Friends and family are skipped", "Unsure? It asks, or alerts you"],
+  "chat": {"name": "Priya", "status": "typing…", "messages": [
+   {"from": "them", "text": "Do you have this in blue?", "time": "4:18 pm"},
+   {"from": "ai", "text": "That one comes in navy and sky blue, both in stock. Which size?", "time": "4:18 pm"},
+   {"from": "them", "text": "Medium please", "time": "4:19 pm"},
+   {"from": "me", "text": "Perfect, I'll keep one aside for you today.", "time": "4:21 pm"}]}},
+ {"kind": "steps", "chip": "Part 1", "kicker": "Get started", "title": "Set up before your coffee gets <em>cold</em>", "size": 68,
+  "steps": [
+   {"t": "Link your number", "d": "Scan a QR code, like WhatsApp Web. Keep the number and chats you already have."},
+   {"t": "Tell the AI about you", "d": "What you sell, your prices and how you text, in plain words."},
+   {"t": "Switch it on", "d": "Customers get answers in seconds, while you sleep or work."}]},
+ {"kind": "cta", "chip": "Part 1", "title": "Never miss a WhatsApp customer <em>again.</em>", "size": 86,
+  "sub": "One inbox for all your numbers and your whole team, with AI replies that sound like you.",
+  "button": "Start your free 7-day trial", "button2": "Or book a free consultation", "comment": "Comment TRIAL and we will send you the link"}
+]}
