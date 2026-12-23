@@ -1,1 +1,31 @@
-{"posted":[{"date":"2026-12-23","topics":["Claude Opus and Sonnet 5.6","Kimi K3.2 Flash","Meta Muse Network"],"keywords":["BRIEF","LIBRARY","PDF"],"metricool_carousel_id":481908829,"metricool_reel_id":482063905}]}
+{
+ "posted": [
+  {
+   "date": "2026-12-23",
+   "topics": [
+    "Claude Opus and Sonnet 5.6",
+    "Kimi K3.2 Flash",
+    "Meta Muse Network"
+   ],
+   "keywords": [
+    "BRIEF",
+    "LIBRARY",
+    "PDF"
+   ],
+   "metricool_carousel_id": 481908829,
+   "metricool_reel_id": 482063905,
+   "scene_types": [
+    "hook",
+    "code",
+    "equal",
+    "tokens",
+    "cost",
+    "phone",
+    "clock",
+    "network",
+    "comment"
+   ],
+   "video_style": "motion explainer approved (sample, not posted)"
+  }
+ ]
+}
