@@ -284,5 +284,97 @@
     }
    }
   ]
+ },
+ "demo": {
+  "user": "fresh",
+  "start": "#/b/{B}",
+  "lines": [
+   {
+    "say": "Think automating WhatsApp needs the Business API, forms, and weeks of approvals? Watch this.",
+    "head": "Automate your WhatsApp in <em>under a minute</em>",
+    "do": [],
+    "zoom": [
+     0.5,
+     0.3,
+     1.12
+    ]
+   },
+   {
+    "say": "Open WhatsEaze, and tap Show QR code.",
+    "head": "Step 1: tap <em>Show QR code</em>",
+    "do": [
+     [
+      "tap",
+      "button:has-text(\"Show QR code\")"
+     ]
+    ],
+    "zoom": [
+     0.5,
+     0.6,
+     1.3
+    ],
+    "zoom_at": 0.0
+   },
+   {
+    "say": "On your phone, open WhatsApp, go to Linked devices, and scan. Just like WhatsApp Web.",
+    "head": "Step 2: scan it, like <em>WhatsApp Web</em>",
+    "do": [
+     [
+      "wait",
+      1.0
+     ]
+    ],
+    "hold": 1.2,
+    "zoom": [
+     0.5,
+     0.42,
+     1.35
+    ],
+    "overlay": "scan"
+   },
+   {
+    "say": "That's it. Connected. Same number, same chats. No new SIM, no API approval.",
+    "head": "<em>Connected.</em> Same number, same chats",
+    "do": [
+     [
+      "wait",
+      0.4
+     ]
+    ],
+    "zoom": [
+     0.45,
+     0.3,
+     1.15
+    ],
+    "overlay": "tick"
+   },
+   {
+    "say": "Your conversations land in one inbox, ready for your team, and for the AI to start replying.",
+    "head": "Every chat in <em>one inbox</em>",
+    "do": [
+     [
+      "goto",
+      "#/b/{B}/inbox"
+     ],
+     [
+      "wait",
+      2.0
+     ],
+     [
+      "tap",
+      ".wa-row:has-text(\"Layla Mansour\")"
+     ]
+    ],
+    "zoom": [
+     0.5,
+     0.4,
+     1.1
+    ]
+   }
+  ],
+  "cta": {
+   "say": "Try it free for seven days, or book a free consultation. Comment TRIAL, and we'll send you the link.",
+   "title": "Connect your WhatsApp <em style=\"font-style:normal;color:#FFD45C\">today</em>"
+  }
  }
 }

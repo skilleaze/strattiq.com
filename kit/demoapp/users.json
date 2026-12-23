@@ -1,0 +1,3 @@
+{"owner": {"token_file": "/home/claude/demoapp/tok.txt", "biz": "d0000000-0000-4000-8000-000000000001"},
+ "fresh": {"token_file": "/home/claude/demoapp/tok2.txt", "biz": "d0000000-0000-4000-8000-000000000002",
+           "reset": "psql -h /tmp/pgt -p 5499 -U postgres -d wzdemo -q -c \"delete from wz.wa_sessions where business_id='d0000000-0000-4000-8000-000000000002'\"; curl -s -X POST localhost:5701/mock/reset >/dev/null"}}
