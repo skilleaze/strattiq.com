@@ -16,7 +16,9 @@ Brand: INK #0F1416, TEAL #2EC4B6, LIGHT #F2F5F5, Archivo + Orbitron, square corn
 hook (big number + kinetic words + skyline line drawing), code (typing window + growing bars on spoken words),
 equal (two cards + equals pop + line chart), tokens (docs fly into ring + counter), cost (doc scan + price counter + check chips),
 phone (chat mockup + cards on words), clock (24/7 dial + message chips + question), network (logo hub + nodes + pulses),
-comment (keyword typed into comment box + PDF DM).
+comment (keyword typed into comment box + PDF DM),
+cursorhook (desktop windows + cursor clicking the hook), inbox (emails get DONE chips + price counter), desktop (cursor moves leads Mail to CRM, sheet fills),
+timer (stopwatch + before/after bars), checklist (tasks tick off), alert (agents drift from task box + PAUSED stamp), shields (rules, limits, review cards).
 
 ## Variety rule: every day must look different
 - Pick scenes that fit the day's news; do not reuse the same sequence as any of the last 3 days (log.json "scene_types").

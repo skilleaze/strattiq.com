@@ -79,8 +79,8 @@ def news(d, i, n):
     stat = ""
     if d.get('stat'):
         stat = f"""<div style="position:absolute;left:72px;right:72px;top:150px;height:420px;border:1px solid rgba(46,196,182,.5);display:flex;align-items:center;padding:0 56px;gap:48px;background:radial-gradient(ellipse at 20% 50%,rgba(46,196,182,.18),rgba(15,20,22,0) 70%)">
-<div style="font-family:Orbitron;font-weight:700;font-size:200px;color:{TEAL};line-height:1">{e(d['stat'])}</div>
-<div style="font-size:38px;line-height:1.25;font-weight:600;max-width:440px">{e(d['statlabel'])}</div>
+<div style="font-family:Orbitron;font-weight:700;font-size:{200 if len(d['stat'])<=3 else (150 if len(d['stat'])<=5 else 118)}px;color:{TEAL};line-height:1;flex-shrink:0;white-space:nowrap">{e(d['stat'])}</div>
+<div style="font-size:38px;line-height:1.25;font-weight:600;flex:1;min-width:0">{e(d['statlabel'])}</div>
 <div style="position:absolute;left:56px;bottom:36px;font-family:Orbitron;font-weight:700;font-size:44px">{e(d['num'])}</div></div>"""
         ytitle = 610
     return f"""<div class="s"><div class="grid"></div>

@@ -13,7 +13,10 @@ if sys.argv[1] == "--words":
     out = sys.argv[2]
     from faster_whisper import WhisperModel
     m = WhisperModel("small", device="cpu", compute_type="int8")
-    segs, _ = m.transcribe(out + "/voice.wav", word_timestamps=True, language="en")
+    import numpy as np
+    pcm = subprocess.run(["ffmpeg", "-v", "error", "-i", out + "/voice.wav", "-f", "s16le", "-ac", "1", "-ar", "16000", "-"], capture_output=True).stdout
+    audio = np.frombuffer(pcm, np.int16).astype(np.float32) / 32768
+    segs, _ = m.transcribe(audio, word_timestamps=True, language="en")
     W = [{"w": w.word.strip(), "s": round(w.start, 3), "e": round(w.end, 3)} for s in segs for w in s.words]
     # merge split tokens like "5" ".6" or "follow" "-ups"
     M = []
