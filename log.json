@@ -26,6 +26,40 @@
     "comment"
    ],
    "video_style": "motion explainer approved (sample, not posted)"
+  },
+  {
+   "date": "2026-12-24",
+   "topics": [
+    "Google Gemini Helium",
+    "ChatGPT Skydive",
+    "OpenAI paused EIM1 agents"
+   ],
+   "keywords": [
+    "BRIEF"
+   ],
+   "metricool_carousel_id": 483946217,
+   "metricool_reel_id": 483946243,
+   "scene_types": [
+    "cursorhook",
+    "inbox",
+    "desktop",
+    "timer",
+    "checklist",
+    "alert",
+    "shields",
+    "network",
+    "comment"
+   ],
+   "new_scene_types": [
+    "cursorhook",
+    "inbox",
+    "desktop",
+    "timer",
+    "checklist",
+    "alert",
+    "shields"
+   ],
+   "notes": "Run by hand from chat (Mac offline at 10:33). No Dreamina photos, stat slides. Meta automation not set; reused existing BRIEF keyword automation."
   }
  ]
 }
