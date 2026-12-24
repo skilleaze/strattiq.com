@@ -25,7 +25,14 @@
     "network",
     "comment"
    ],
-   "video_style": "motion explainer approved (sample, not posted)"
+   "video_style": "motion explainer approved (sample, not posted)",
+   "design": "noir",
+   "photos": [
+    "cover.jpg",
+    "claude.jpg",
+    "muse.jpg",
+    "cta.jpg"
+   ]
   },
   {
    "date": "2026-12-24",
@@ -59,7 +66,13 @@
     "alert",
     "shields"
    ],
-   "notes": "Run by hand from chat (Mac offline at 10:33). No Dreamina photos, stat slides. Meta automation not set; reused existing BRIEF keyword automation."
+   "notes": "Run by hand from chat (Mac offline at 10:33). No Dreamina photos, stat slides. Meta automation not set; reused existing BRIEF keyword automation.",
+   "design": "noir",
+   "photos": [
+    "cover.jpg (reused)",
+    "cta.jpg (reused)"
+   ],
+   "opening_scene": "cursorhook"
   }
  ]
 }

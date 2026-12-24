@@ -109,6 +109,13 @@ def cta(d, i, n):
 </div>"""
 
 KIND = {"cover": cover, "news": news, "cta": cta}
+sys.path.insert(0, ROOT)
+from themes import THEMES
+LG = {"logo": LOGO, "mark": MARK, "logo_dark": f"file://{ROOT}/img/strattiq-logo-black.png"}
+DESIGN = spec.get("design", "noir")
+def render(s, i, n):
+    if DESIGN in THEMES: return THEMES[DESIGN][s["kind"]](s, i, n, LG)
+    return KIND[s["kind"]](s, i, n)
 
 async def main():
     async with async_playwright() as p:
@@ -116,7 +123,7 @@ async def main():
         pg = await b.new_page(viewport={"width": 1080, "height": 1350})
         n = len(spec["slides"])
         for i, s in enumerate(spec["slides"]):
-            body = KIND[s["kind"]](s, i, n)
+            body = render(s, i, n)
             path = f"{OUT}/slide{i+1}.html"
             open(path, "w").write(f"<!doctype html><html><head><meta charset='utf-8'><style>{BASE}</style></head><body>{body}</body></html>")
             await pg.goto("file://" + path)

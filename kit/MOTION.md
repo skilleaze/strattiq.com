@@ -28,3 +28,10 @@ timer (stopwatch + before/after bars), checklist (tasks tick off), alert (agents
   email inbox, calendar week, stock-style ticker, 3D-ish rotating cube of logos drawn in CSS, progress checklist).
   Push the new builder back into kit/motion.py so the library grows.
 - Vary the opening hook style and the accent motion (wipe direction, zoom punch, slide) day to day.
+
+# CAROUSEL VARIETY RULES (Muneez, 24 Dec 2026: "everyday different covers, different designs... the images has to be different")
+- spec["design"] picks the look: noir (photo cover, original), ivory (light magazine, huge issue word, framed photo), poster (giant outline type, no photo needed; set "poster": up to 3 short words), bento (tile grid; set "tiles": 3 short labels, optional "img"), split (teal side column; optional "img", "side" vertical word).
+- Never use the same design two days in a row, and not more than once in any 4 days (log.json "design").
+- Build at least ONE NEW design or a clearly new cover composition every 3 days in kit/themes.py (new layout, new type treatment, new accent use such as amber #E8A33D, new photo framing) and push it back, so the library keeps growing.
+- IMAGES: every photo must be new that day. Never reuse a cover, news or CTA photo from any earlier day (log.json "photos" lists the file names used; save each day's photos with the date in the name). Make fresh free Dreamina Unlimited photos daily; if none are ready, pick a photo free design (poster, split or bento without img, ivory without img) instead of reusing an old photo.
+- Video: also vary the opening hook scene every day; never open two days in a row with the same scene type.
