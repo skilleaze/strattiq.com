@@ -162,7 +162,7 @@ B.comment={html:s=>`
    <div style="width:150px;height:190px;background:#F2F5F5;position:relative">${'<div style="height:10px;background:#9FB1B5;margin:22px 20px 0"></div>'.repeat(4)}<div class="orb" style="position:absolute;bottom:0;left:0;right:0;background:#2EC4B6;color:#0F1416;text-align:center;font-size:26px;padding:8px">PDF</div></div>
    <div><div style="font-size:42px;font-weight:800">${s.file}</div><div style="font-size:32px;color:#C8D2D4;margin-top:12px">Free · sent to your DMs</div></div></div></div>`,
  anim:(a,$,s,t0)=>{$('.ti').style.opacity=pr(a,0,.4);$('.ti').style.transform=`translateY(${(1-pr(a,0,.5))*40}px)`;
-  const tk=wt(s.keyword,t0,t0+.8)-t0;const n=Math.floor(cl((a-tk)/.6)*s.keyword.length);$('.ty').textContent=s.keyword.slice(0,n);
+  const tk=Math.min(.5,wt(s.keyword,t0,t0+.5)-t0);const n=Math.floor(cl((a-tk)/.6)*s.keyword.length);$('.ty').textContent=s.keyword.slice(0,n);
   $('.cu').style.opacity=(Math.floor(a*3)%2)?1:0;const tp=tk+.9;$('.sd').style.transform=`scale(${a>tp&&a<tp+.2?.9:1})`;
   const td=tp+.5;const d=$('.dm');d.style.opacity=pr(a,td,.3);d.style.transform=`translateY(${(1-pr(a,td,.5))*120}px)`;}};
 
@@ -267,15 +267,15 @@ B.mixer={html:s=>`
   const n=Math.floor(cl((a-.3)/1.6)*s.prompt.length);$('.pt').textContent=s.prompt.slice(0,n);$('.cu2').style.opacity=(Math.floor(a*3)%2)?1:0;
   const keys=['effects','ambience','music','speech'];[...$.all('.tr')].forEach((e,i)=>{const t=wt(keys[i],t0,t0+2+i*.6)-t0;e.style.opacity=.35+.65*pr(a,t-.1,.25);e.querySelector('.clip').style.width=(eio((a-t)/.9)*[70,80,60,55][i])+'%';});
   const tf=wt('effects',t0,t0+2)-t0;$('.ph2').style.left=(270+cl((a-tf)/6)*670)+'px';$('.ph2').style.opacity=a>tf?1:0;
-  const tn=wt('studio',t0,t0+7)-t0;const ns=$('.ns');ns.style.opacity=pr(a,tn-.2,.15);ns.style.transform=`rotate(-6deg) scale(${1.6-.6*eo((a-tn+.2)/.3)})`;}};
+  const tn=wt('without|studio',t0+5,t0+7)-t0;const ns=$('.ns');ns.style.opacity=pr(a,tn-.2,.15);ns.style.transform=`rotate(-6deg) scale(${1.6-.6*eo((a-tn+.2)/.3)})`;}};
 B.donut={html:s=>`
  <div class="q" style="left:70px;top:230px"><span class="tag">${s.tag}</span></div>
  <div class="q h1 ti" style="left:70px;top:300px;font-size:72px;width:940px">${s.title}</div>
  <svg class="q" style="left:190px;top:470px" width="700" height="700"><circle cx="350" cy="350" r="270" fill="none" stroke="rgba(242,245,245,.1)" stroke-width="70"/>
   <circle id="dn" cx="350" cy="350" r="270" fill="none" stroke="#2EC4B6" stroke-width="70" transform="rotate(-90 350 350)" stroke-dasharray="1696" stroke-dashoffset="1696"/></svg>
  <div class="q orb pc2" style="left:190px;top:720px;width:700px;text-align:center;font-size:150px;color:#2EC4B6">0%</div>
- <div class="q lbl" style="left:190px;top:900px;width:700px;text-align:center;font-size:26px">OF FRONTIER MODEL COST</div>
- <div class="q" style="left:70px;top:1210px;width:940px;display:flex;gap:20px">${s.chips.map(c=>`<div class="dc2 card" style="flex:1;padding:22px;font-size:34px;font-weight:800;text-align:center">${c}</div>`).join('')}</div>`,
+ <div class="q lbl" style="left:70px;top:1190px;width:940px;text-align:center;font-size:28px">OF FRONTIER MODEL COST</div>
+ <div class="q" style="left:70px;top:1250px;width:940px;display:flex;gap:20px">${s.chips.map(c=>`<div class="dc2 card" style="flex:1;padding:22px;font-size:34px;font-weight:800;text-align:center">${c}</div>`).join('')}</div>`,
  anim:(a,$,s,t0)=>{$('.ti').style.opacity=pr(a,0,.4);const tc=wt('forty|percent|cost',t0,t0+2)-t0;const k=eio((a-Math.min(tc,1.2)+.4)/1.4);
   $('#dn').style.strokeDashoffset=1696*(1-k*s.value/100);$('.pc2').textContent=Math.round(k*s.value)+'%';$('.pc2').style.transform=`scale(${.7+.3*back((a-.2)/.5)})`;
   [...$.all('.dc2')].forEach((e,i)=>{const t=.4+i*.35;e.style.opacity=pr(a,t,.3);e.style.transform=`translateY(${(1-pr(a,t,.4))*80}px)`;});}};
