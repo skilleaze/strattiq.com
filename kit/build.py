@@ -84,7 +84,7 @@ def chat(s, i):
 
 
 def steps(s, i):
-    rows = "".join(f'<div class="step"><div class="n">{k + 1:02d}</div><div><div class="t">{e(x["t"])}</div><div class="d">{e(x["d"])}</div></div></div>' for k, x in enumerate(s["steps"]))
+    rows = "".join(f'<div class="step"><div class="n">{x.get("n", f"{k + 1:02d}")}</div><div><div class="t">{e(x["t"])}</div><div class="d">{e(x["d"])}</div></div></div>' for k, x in enumerate(s["steps"]))
     photo = ""
     if s.get("img"):
         photo = (f'<div class="photo" style="left:72px;right:72px;top:150px;height:330px;border-radius:30px;background-image:url(\'{s["img"]}\');background-position:{s.get("pos", "center")}"></div>')

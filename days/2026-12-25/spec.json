@@ -1,0 +1,284 @@
+{
+ "series": "WhatsEaze explained",
+ "topic": "5 ways businesses use WhatsApp automation to grow sales",
+ "slides": [
+  {
+   "kind": "cover",
+   "chip": "Part 2",
+   "kicker": "WhatsEaze explained",
+   "title": "5 ways WhatsApp automation <em>grows sales</em>",
+   "size": 88,
+   "sub": "Your customers already message you. Here is how to turn more of those chats into sales.",
+   "chat": {
+    "name": "Dana",
+    "status": "online",
+    "messages": [
+     {
+      "from": "them",
+      "text": "How much is the large cake?",
+      "time": "7:10 pm"
+     },
+     {
+      "from": "ai",
+      "text": "Hi Dana! The large one is AED 180 and serves 12. Want it for this weekend?",
+      "time": "7:10 pm"
+     },
+     {
+      "from": "them",
+      "text": "Yes, Saturday please",
+      "time": "7:11 pm"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "chat",
+   "chip": "Part 2",
+   "kicker": "Way 1",
+   "title": "Answer every chat in <em>seconds</em>",
+   "size": 64,
+   "points": [
+    "A fast reply keeps the buyer with you",
+    "It listens to voice notes and looks at photos",
+    "Replies in the customer's own language"
+   ],
+   "chat": {
+    "name": "Yusuf",
+    "status": "online",
+    "messages": [
+     {
+      "from": "them",
+      "text": "Is this sofa still available?",
+      "time": "10:02 pm"
+     },
+     {
+      "from": "ai",
+      "text": "Yes, it is in stock in grey and beige. Want me to hold one for you?",
+      "time": "10:02 pm"
+     },
+     {
+      "from": "them",
+      "voice": "0:07",
+      "time": "10:03 pm"
+     },
+     {
+      "from": "ai",
+      "text": "Done, the grey one is on hold until Monday.",
+      "time": "10:03 pm"
+     }
+    ]
+   },
+   "note": "Example chat, for illustration."
+  },
+  {
+   "kind": "chat",
+   "chip": "Part 2",
+   "kicker": "Way 2",
+   "title": "Chase quiet leads <em>for you</em>",
+   "size": 64,
+   "points": [
+    "Follow-ups on day 1, day 3 and day 7",
+    "They stop the moment the customer replies",
+    "Send a photo, video or voice note with it"
+   ],
+   "chat": {
+    "name": "Mariam",
+    "status": "last seen today",
+    "messages": [
+     {
+      "from": "them",
+      "text": "Can you send me the price list?",
+      "time": "Mon"
+     },
+     {
+      "from": "me",
+      "text": "Here it is! Any questions, just ask.",
+      "time": "Mon"
+     },
+     {
+      "from": "ai",
+      "text": "Hi Mariam, just checking in. Did you find a package you like?",
+      "time": "Thu"
+     },
+     {
+      "from": "them",
+      "text": "Yes! The gold one. How do I book?",
+      "time": "Thu"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "steps",
+   "chip": "Part 2",
+   "kicker": "Ways 3 to 5",
+   "title": "Three more ways to <em>sell more</em>",
+   "size": 66,
+   "steps": [
+    {
+     "t": "Every chat becomes a lead",
+     "d": "See each customer move from New to Converted on one simple board.",
+     "n": "03"
+    },
+    {
+     "t": "Message a whole stage at once",
+     "d": "Send an offer to everyone in No answer, now or at a time you choose.",
+     "n": "04"
+    },
+    {
+     "t": "One inbox for the whole team",
+     "d": "All your WhatsApp numbers and every team member in one place.",
+     "n": "05"
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "chip": "Part 2",
+   "title": "Turn more WhatsApp chats into <em>sales.</em>",
+   "size": 84,
+   "sub": "Fast replies, smart follow-ups and a clear lead board, on the number you already use.",
+   "button": "Start your free 7-day trial",
+   "button2": "Or book a free consultation",
+   "comment": "Comment TRIAL and we will send you the link"
+  }
+ ],
+ "demo": {
+  "user": "owner",
+  "start": "#/b/{B}",
+  "lines": [
+   {
+    "say": "Want an AI that answers your WhatsApp? Here's the part most tools skip.",
+    "head": "An AI that replies only when it <em>knows you</em>",
+    "do": [
+     [
+      "wait",
+      0.6
+     ]
+    ],
+    "zoom": [
+     0.5,
+     0.3,
+     1.12
+    ]
+   },
+   {
+    "say": "Tap AI auto-reply and try to switch it on. It won't. It doesn't know your prices or your hours yet.",
+    "head": "Missing info? It <em>won't guess</em>",
+    "do": [
+     [
+      "tap",
+      "button.ov-tile:has-text(\"AI auto-reply\")"
+     ],
+     [
+      "wait",
+      1.2
+     ],
+     [
+      "tap",
+      "button.toggle[aria-label=\"AI auto-reply\"]"
+     ]
+    ],
+    "zoom": [
+     0.5,
+     0.42,
+     1.12
+    ]
+   },
+   {
+    "say": "So tap Add it now, and tell it about your business in plain words.",
+    "head": "Tell it about you in <em>plain words</em>",
+    "do": [
+     [
+      "tap",
+      "button:has-text(\"Add it now\")"
+     ],
+     [
+      "wait",
+      0.6
+     ],
+     [
+      "eval",
+      "(()=>{const t=document.querySelector('textarea');t.focus();const s='Marina Homes offers apartments and villas for rent and sale in Dubai Marina and JLT. We help families find a home fast. Rent from AED 75,000 a year, viewings are free. Open daily 9 am to 9 pm. We reply short and friendly, in English and Arabic.';let i=0;const set=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set;const iv=setInterval(()=>{i+=2;set.call(t,s.slice(0,i));t.dispatchEvent(new Event('input',{bubbles:true}));if(i>=s.length)clearInterval(iv)},40)})()"
+     ]
+    ],
+    "zoom": [
+     0.5,
+     0.3,
+     1.1
+    ]
+   },
+   {
+    "say": "What you sell, your prices, your hours, even how you like to text.",
+    "head": "Prices, hours and <em>how you text</em>",
+    "do": [],
+    "zoom": [
+     0.5,
+     0.3,
+     1.12
+    ]
+   },
+   {
+    "say": "Save it and go back. All three boxes are ticked, so now you can switch it on.",
+    "head": "All ticked. Now switch it <em>on</em>",
+    "do": [
+     [
+      "tap",
+      "button:has-text(\"Save\")"
+     ],
+     [
+      "wait",
+      0.9
+     ],
+     [
+      "tap",
+      "button.ov-back"
+     ],
+     [
+      "wait",
+      0.8
+     ],
+     [
+      "tap",
+      "button.ov-tile:has-text(\"AI auto-reply\")"
+     ],
+     [
+      "wait",
+      0.9
+     ],
+     [
+      "tap",
+      "button.toggle[aria-label=\"AI auto-reply\"]"
+     ]
+    ],
+    "zoom": [
+     0.5,
+     0.25,
+     1.1
+    ],
+    "zoom_at": 2.4,
+    "overlay": "tick",
+    "hold": 0.6
+   },
+   {
+    "say": "And you stay in control. It skips your saved contacts, and steps back the moment you reply yourself.",
+    "head": "You stay in <em>control</em>",
+    "do": [
+     [
+      "wait",
+      0.4
+     ]
+    ],
+    "zoom": [
+     0.5,
+     0.35,
+     1.1
+    ]
+   }
+  ],
+  "cta": {
+   "say": "Try it free for seven days, or book a free consultation. Comment TRIAL, and we'll send you the link.",
+   "title": "Set up your AI <em style=\"font-style:normal;color:#FFD45C\">today</em>"
+  }
+ }
+}
