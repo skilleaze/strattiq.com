@@ -31,3 +31,6 @@ Read seo/AUTOPILOT.md first. Live address: https://www.strattiq.com (strattiq.co
 |---|---|---|---|
 
 ## Runs
+- 2026-12-26 Sat (AI search): health check passed (site, www redirect, robots.txt, sitemaps, build of 126 pages, last Vercel deploy all fine). Rewrote the direct answer to "What does an AI consultant do?" to 56 words on /services/ai-consulting/ and the 8 city AI consulting pages (9 pages), checked, pushed (887171c), live and sent with IndexNow (200).
+- 2026-12-26 Sat: facts match on home page, /about/, llms.txt and Organization data (name, Dubai, hello@strattiq.com, one service, paid once plus yearly fee, sameAs). Social profile texts not checked: they need the signed in browser.
+- 2026-12-26 Sat: no listing to follow up. The listings list and text still wait for Muneez's yes (see Needs Muneez), so the table is empty.
