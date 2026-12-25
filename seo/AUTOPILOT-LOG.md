@@ -6,7 +6,7 @@ Read seo/AUTOPILOT.md first. Live address: https://www.strattiq.com (strattiq.co
 - Answer the 4 questions in AUTOPILOT.md section 10 (service parts on own pages, payment from any country, next countries, real client results).
 - Approve the business listings list and text (see "Listings").
 - Confirm whether STRATTIQ meets customers in person in Dubai and the real address, before any Google Business Profile.
-- Social profile links (Instagram, LinkedIn, Facebook, TikTok, YouTube) for the Organization sameAs data.
+- Google Business Profile: one is already linked in Metricool (gbp location 6894125576285403971). Check it in the browser before preparing a new one.
 
 ## Needs browser
 - Google Search Console: add https://www.strattiq.com/ as a URL prefix property (Google account that owns muneezahmed.com, or Skilleaze account if already there), verify with the HTML file, submit sitemap.xml, sitemap-cities.xml, sitemap-guides.xml, request indexing for /, /about/, /dubai/ai-consulting/, /services/ai-consulting/, /locations/.
