@@ -73,6 +73,41 @@
     "cta.jpg (reused)"
    ],
    "opening_scene": "cursorhook"
+  },
+  {
+   "date": "2026-12-26",
+   "topics": [
+    "ChatGPT and Codex Sound",
+    "Actively AI ACT-1 sales model",
+    "Cloudflare 3,000% rise in AI attack response calls"
+   ],
+   "keywords": [
+    "BRIEF"
+   ],
+   "keyword_note": "Planned AUDIO; Meta Business Suite not signed in, so BRIEF used everywhere",
+   "metricool_carousel_id": 486048849,
+   "metricool_reel_id": 486053752,
+   "scene_types": [
+    "wavehook",
+    "mixer",
+    "donut",
+    "phone",
+    "spike",
+    "shields",
+    "network",
+    "comment"
+   ],
+   "opening_scene": "wavehook",
+   "new_scene_types": [
+    "wavehook",
+    "mixer",
+    "donut",
+    "spike"
+   ],
+   "design": "wire",
+   "new_design": "wire",
+   "photos": [],
+   "notes": "Dreamina not signed in, so photo free wire design. No photos reused."
   }
  ]
 }
