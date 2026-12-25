@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+Sitemap: https://strattiq.com/sitemap-guides.xml
+Sitemap: https://strattiq.com/sitemap-cities.xml

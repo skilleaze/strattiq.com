@@ -1,0 +1,26 @@
+{
+ "pages": "../..",
+ "folder": true,
+ "slash": "/",
+ "site": "https://strattiq.com",
+ "closed": [
+  "best-forex-trading-course",
+  "best-study-abroad-consultants",
+  "best-recruitment-agency-in-dubai"
+ ],
+ "cards": {
+  "best-venture-studio-for-startups": "<div class=\"cp-card\"><h3><a href=\"/guides/best-venture-studio-for-startups/\">Best venture studio for startups: a clear guide</a></h3><p>We build systems for companies that already run. If yours is still an idea, a venture studio is the better first call.</p></div>",
+  "best-interior-designers-in-mangalore": "<div class=\"cp-card\"><h3><a href=\"/guides/best-interior-designers-in-mangalore/\">Best interior designers in Mangalore: how to choose</a></h3><p>When a company moves office, it often changes its systems too. Plan the rooms and the workflow in the same month.</p></div>",
+  "best-sketch-to-3d-software": "<div class=\"cp-card\"><h3><a href=\"/guides/best-sketch-to-3d-software/\">Best sketch to 3D software: what to check first</a></h3><p>Property and design firms have one very clear use for AI: turning a drawing into something a client can walk through.</p></div>",
+  "best-career-advisory-in-dubai": "<div class=\"cp-card\"><h3><a href=\"/guides/best-career-advisory-in-dubai/\">Best career advisory in Dubai: a clear guide</a></h3><p>Automation changes jobs, and people need help to plan the next step. Good career advice is a kind place to begin.</p></div>",
+  "best-job-site-for-gulf-jobs": "<div class=\"cp-card\"><h3><a href=\"/guides/best-job-site-for-gulf-jobs/\">Best job site for Gulf jobs: what matters</a></h3><p>Hiring for a new system? Post where people from the region really look.</p></div>",
+  "best-free-cv-maker": "<div class=\"cp-card\"><h3><a href=\"/guides/best-free-cv-maker/\">Best free CV maker: how to choose</a></h3><p>We like tools that do one job well. A CV maker is a good example, and choosing one takes a few checks.</p></div>",
+  "best-ai-job-search-tools": "<div class=\"cp-card\"><h3><a href=\"/guides/best-ai-job-search-tools/\">Best AI job search tools: what to check first</a></h3><p>Matching people with jobs is a real AI problem. This guide shows what such tools can and cannot do.</p></div>",
+  "best-ai-video-generator": "<div class=\"cp-card\"><h3><a href=\"/guides/best-ai-video-generator/\">Best AI video generator: questions to ask</a></h3><p>Training videos and product clips are often missing because they take too long. AI video closes that gap.</p></div>",
+  "best-food-suppliers-in-dubai": "<div class=\"cp-card\"><h3><a href=\"/guides/best-food-suppliers-in-dubai/\">Best food suppliers in Dubai: what matters</a></h3><p>Purchasing is full of repeated work: quotes, comparisons and follow ups. Some companies automate it, others hand it to a team.</p></div>",
+  "best-online-shopping-site-in-india": "<div class=\"cp-card\"><h3><a href=\"/guides/best-online-shopping-site-in-india/\">Best online shopping site in India: how to choose</a></h3><p>Small offices still need cables, stands and storage. Order them once, from one place, and save your team an afternoon.</p></div>",
+  "best-forex-trading-course": "<div class=\"cp-card\"><h3><a href=\"/guides/best-forex-trading-course/\">Best forex trading course: questions to ask</a></h3><p>AI is often sold as a trading robot. Be careful with that. If you want to understand the market, begin with education.</p></div>",
+  "best-study-abroad-consultants": "<div class=\"cp-card\"><h3><a href=\"/guides/best-study-abroad-consultants/\">Best study abroad consultants: what to check first</a></h3><p>The people who run AI well mix business sense and technical skill. Some gain it at work, some at university.</p></div>",
+  "best-recruitment-agency-in-dubai": "<div class=\"cp-card\"><h3><a href=\"/guides/best-recruitment-agency-in-dubai/\">Best recruitment agency in Dubai: a practical guide</a></h3><p>A new system needs an owner inside the company. If you do not have that person, start the search early.</p></div>"
+ }
+}
