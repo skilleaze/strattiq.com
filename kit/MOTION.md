@@ -18,7 +18,8 @@ equal (two cards + equals pop + line chart), tokens (docs fly into ring + counte
 phone (chat mockup + cards on words), clock (24/7 dial + message chips + question), network (logo hub + nodes + pulses),
 comment (keyword typed into comment box + PDF DM),
 cursorhook (desktop windows + cursor clicking the hook), inbox (emails get DONE chips + price counter), desktop (cursor moves leads Mail to CRM, sheet fills),
-timer (stopwatch + before/after bars), checklist (tasks tick off), alert (agents drift from task box + PAUSED stamp), shields (rules, limits, review cards).
+timer (stopwatch + before/after bars), checklist (tasks tick off), alert (agents drift from task box + PAUSED stamp), shields (rules, limits, review cards; optional keys),
+wavehook (audio waveform + play button opener), mixer (prompt typing + 4 audio track lanes filling on spoken words + stamp), donut (percent ring counter + chips), spike (amber line chart spike + percent counter + chips).
 
 ## Variety rule: every day must look different
 - Pick scenes that fit the day's news; do not reuse the same sequence as any of the last 3 days (log.json "scene_types").

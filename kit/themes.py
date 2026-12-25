@@ -146,3 +146,50 @@ THEMES = {
  "bento": {"cover": be_cover, "news": be_news, "cta": be_cta},
  "split": {"cover": sp_cover, "news": sp_news, "cta": sp_cta},
 }
+
+# ---------- WIRE: news wire front page, amber ticker, index rows, no photos (added 26 Dec 2026) ----------
+def _ticker(text, bg=AMBER, fg=INK, top=0):
+    item = f'<span style="padding:0 26px">{e(text)}</span><span style="color:{fg};opacity:.5">&#9632;</span>'
+    return f'<div style="position:absolute;left:0;right:0;top:{top}px;height:58px;background:{bg};color:{fg};font-family:Orbitron;font-weight:700;font-size:20px;letter-spacing:.2em;display:flex;align-items:center;white-space:nowrap;overflow:hidden">{item*8}</div>'
+def wi_head(L, label):
+    return f'<div style="position:absolute;left:72px;right:72px;top:96px;display:flex;justify-content:space-between;align-items:center;z-index:5"><img src="{L["logo"]}" style="height:42px"><div class="label" style="color:{AMBER}">{e(label)}</div></div>'
+def wi_foot(i, n, r="Swipe"):
+    return f'<div class="foot"><span>strattiq.com</span>{_dots(i,n,AMBER)}<span>{e(r)}</span></div>'
+def wi_cover(d, i, n, L):
+    rows = "".join(f'<div style="display:flex;align-items:center;gap:28px;padding:24px 0;border-top:2px solid rgba(242,245,245,.14)"><div style="font-family:Orbitron;font-weight:700;font-size:54px;color:{AMBER};width:96px">{k+1:02d}</div><div style="flex:1;font-size:36px;font-weight:700;line-height:1.15">{e(x[0])}</div><div style="font-family:Orbitron;font-weight:600;font-size:17px;letter-spacing:.16em;border:2px solid {TEAL};color:{TEAL};padding:8px 14px;white-space:nowrap">{e(x[1])}</div></div>' for k, x in enumerate(d.get('index', [])))
+    return f"""<div class="s"><div class="grid"></div>
+{_ticker(d.get('ticker', 'AI BRIEF'))}
+{wi_head(L, d['label'])}
+<div style="position:absolute;left:72px;right:72px;top:190px"><div class="label" style="margin-bottom:22px;color:{TEAL}">{e(d['kicker'])}</div>
+<h1 style="font-size:{d.get('title_size',100)}px">{d['title']}</h1>
+<div style="margin-top:26px;font-size:31px;line-height:1.3;color:rgba(242,245,245,.75);max-width:900px">{e(d['sub'])}</div></div>
+<div style="position:absolute;left:72px;right:72px;top:{d.get('index_top',790)}px"><div style="font-family:Orbitron;font-weight:700;font-size:18px;letter-spacing:.22em;color:rgba(242,245,245,.55);margin-bottom:10px">IN THIS ISSUE</div>{rows}</div>
+{wi_foot(i, n, 'Swipe to read')}</div>"""
+def wi_news(d, i, n, L):
+    facts = "".join(f'<div style="display:flex;gap:22px;padding:26px 0;border-top:2px dashed rgba(242,245,245,.16)"><span style="font-family:Orbitron;font-weight:700;color:{AMBER};font-size:20px;padding-top:8px;min-width:30px">&#9656;</span><span style="font-size:32px;line-height:1.27;font-weight:600">{e(t)}</span></div>' for t in d['facts'])
+    pct = max(4, min(100, int(d.get('meter', 70))))
+    return f"""<div class="s"><div class="grid"></div>
+{_ticker(d.get('ticker', 'AI BRIEF'), INK, AMBER)}
+<div style="position:absolute;left:0;right:0;top:58px;height:3px;background:{AMBER}"></div>
+{wi_head(L, d['label'])}
+<div style="position:absolute;left:72px;right:72px;top:180px;display:flex;align-items:flex-end;gap:30px">
+ <div style="font-family:Orbitron;font-weight:700;font-size:150px;line-height:.8;color:transparent;-webkit-text-stroke:3px {AMBER}">{e(d['num'])}</div>
+ <div style="flex:1;padding-bottom:4px"><div style="font-family:Orbitron;font-weight:600;font-size:17px;letter-spacing:.2em;color:{TEAL};margin-bottom:10px">{e(d.get('source',''))}</div><h1 style="font-size:{d.get('title_size',58)}px">{e(d['title'])}</h1></div></div>
+<div style="position:absolute;left:72px;right:72px;top:400px;background:#162024;padding:28px 32px">
+ <div style="display:flex;align-items:baseline;gap:26px"><div style="font-family:Orbitron;font-weight:700;font-size:{96 if len(d.get('stat',''))<=6 else 74}px;color:{AMBER};white-space:nowrap;line-height:1">{e(d.get('stat',''))}</div><div style="font-size:29px;font-weight:600;line-height:1.25">{e(d.get('statlabel',''))}</div></div>
+ <div style="margin-top:22px;height:14px;background:rgba(242,245,245,.1)"><div style="width:{pct}%;height:14px;background:{TEAL}"></div></div></div>
+<div style="position:absolute;left:72px;right:72px;top:{d.get('facts_top',660)}px">{facts}</div>
+<div style="position:absolute;left:72px;right:72px;bottom:122px;background:{AMBER};color:{INK};padding:26px 32px"><div style="font-family:Orbitron;font-weight:700;letter-spacing:.18em;font-size:18px;margin-bottom:8px">WHAT IT MEANS FOR YOU</div><div style="font-size:32px;font-weight:800;line-height:1.22">{e(d['why'])}</div></div>
+{wi_foot(i, n)}</div>"""
+def wi_cta(d, i, n, L):
+    return f"""<div class="s" style="background:{AMBER};color:{INK}">
+<div style="position:absolute;inset:0;background-image:linear-gradient(rgba(15,20,22,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(15,20,22,.07) 1px,transparent 1px);background-size:90px 90px"></div>
+{_ticker(d.get('ticker', 'YOUR MOVE'), INK, AMBER)}
+<div style="position:absolute;left:72px;right:72px;top:96px;display:flex;justify-content:space-between;align-items:center"><img src="{L['logo_dark']}" style="height:42px"><div class="label" style="color:{INK}">{e(d['label'])}</div></div>
+<div style="position:absolute;left:72px;top:210px;font-family:Orbitron;font-weight:700;font-size:250px;line-height:.85;color:transparent;-webkit-text-stroke:4px {INK}">{e(d.get('big','?'))}</div>
+<div style="position:absolute;left:72px;right:72px;top:500px;border-top:8px solid {INK};padding-top:40px"><h1 style="font-size:84px">{d['title']}</h1>
+<div style="margin-top:26px;font-size:33px;line-height:1.32;font-weight:600;max-width:900px">{e(d['sub'])}</div>
+<div style="margin-top:48px;display:inline-flex;gap:18px;background:{INK};color:{LIGHT};padding:28px 42px;font-weight:800;font-size:35px">{e(d['button'])} &#8594;</div></div>
+<div style="position:absolute;left:72px;right:72px;bottom:130px;display:flex;gap:16px">{''.join(f'<div style="flex:1;border:3px solid {INK};padding:18px 20px;font-family:Orbitron;font-weight:700;font-size:20px;letter-spacing:.14em">{k+1:02d} {e(c)}</div>' for k,c in enumerate(d.get('chips',[])))}</div>
+<div style="position:absolute;left:72px;right:72px;bottom:56px;display:flex;justify-content:space-between;align-items:center;font-size:22px;color:rgba(15,20,22,.7)"><span>strattiq.com</span>{_dots(i,n,INK,"rgba(15,20,22,.18)")}<span>Save and share</span></div></div>"""
+THEMES["wire"] = {"cover": wi_cover, "news": wi_news, "cta": wi_cta}

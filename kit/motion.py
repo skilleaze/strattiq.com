@@ -1,7 +1,7 @@
 """STRATTIQ motion-graphics explainer (1080x1920, 30fps), voiced.
 Usage: python3 motion.py <plan.json> <voice.wav> <out_dir>
 plan.json: {"starts":[scene start seconds x9], "words":[{"w","s","e"}], "scenes":[{"type":..., ...fields}]}
-Scene types: hook, code, equal, tokens, cost, phone, clock, network, comment. Times are voice times; a 0.25 s lead-in is added."""
+Scene types: see the B registry (hook, code, equal, tokens, cost, phone, clock, network, comment, cursorhook, inbox, desktop, timer, checklist, alert, shields, wavehook, mixer, donut, spike). Times are voice times; a 0.25 s lead-in is added."""
 import json, sys, os, asyncio, subprocess, math, wave, struct
 from playwright.async_api import async_playwright
 
@@ -162,7 +162,7 @@ B.comment={html:s=>`
    <div style="width:150px;height:190px;background:#F2F5F5;position:relative">${'<div style="height:10px;background:#9FB1B5;margin:22px 20px 0"></div>'.repeat(4)}<div class="orb" style="position:absolute;bottom:0;left:0;right:0;background:#2EC4B6;color:#0F1416;text-align:center;font-size:26px;padding:8px">PDF</div></div>
    <div><div style="font-size:42px;font-weight:800">${s.file}</div><div style="font-size:32px;color:#C8D2D4;margin-top:12px">Free · sent to your DMs</div></div></div></div>`,
  anim:(a,$,s,t0)=>{$('.ti').style.opacity=pr(a,0,.4);$('.ti').style.transform=`translateY(${(1-pr(a,0,.5))*40}px)`;
-  const tk=wt('brief',t0,t0+.8)-t0;const n=Math.floor(cl((a-tk)/.6)*s.keyword.length);$('.ty').textContent=s.keyword.slice(0,n);
+  const tk=wt(s.keyword,t0,t0+.8)-t0;const n=Math.floor(cl((a-tk)/.6)*s.keyword.length);$('.ty').textContent=s.keyword.slice(0,n);
   $('.cu').style.opacity=(Math.floor(a*3)%2)?1:0;const tp=tk+.9;$('.sd').style.transform=`scale(${a>tp&&a<tp+.2?.9:1})`;
   const td=tp+.5;const d=$('.dm');d.style.opacity=pr(a,td,.3);d.style.transform=`translateY(${(1-pr(a,td,.5))*120}px)`;}};
 
@@ -244,7 +244,55 @@ B.shields={html:s=>`
  ${s.cards.map((c,i)=>`<div class="q sh card" style="left:70px;top:${500+i*270}px;width:940px;height:230px;display:flex;align-items:center;gap:40px;padding:0 44px;border-color:#2EC4B6">
   <div style="width:130px;height:130px;background:#2EC4B6;display:flex;align-items:center;justify-content:center;flex-shrink:0"><svg width="80" height="80" viewBox="0 0 80 80" fill="none" stroke="#0F1416" stroke-width="7">${[`<rect x="16" y="8" width="48" height="64"/><line x1="26" y1="28" x2="54" y2="28"/><line x1="26" y1="42" x2="54" y2="42"/><line x1="26" y1="56" x2="44" y2="56"/>`,`<path d="M10 60 A30 30 0 0 1 70 60"/><line x1="40" y1="60" x2="56" y2="34"/>`,`<path d="M6 40 Q40 8 74 40 Q40 72 6 40 Z"/><circle cx="40" cy="40" r="10"/>`][i]}</svg></div>
   <div><div style="font-size:56px;font-weight:800">${c[0]}</div><div style="font-size:32px;color:#C8D2D4;margin-top:8px">${c[1]}</div></div></div>`).join('')}`,
- anim:(a,$,s,t0)=>{$('.ti').style.opacity=pr(a,0,.4);const keys=['rules','limits','review'];[...$.all('.sh')].forEach((e,i)=>{const t=wt(keys[i],t0,t0+.6+i*.6)-t0-.1;e.style.opacity=pr(a,t,.25);e.style.transform=`translateX(${(1-pr(a,t,.45))*-200}px)`;});}};
+ anim:(a,$,s,t0)=>{$('.ti').style.opacity=pr(a,0,.4);const keys=s.keys||['rules','limits','review'];[...$.all('.sh')].forEach((e,i)=>{const t=wt(keys[i],t0,t0+.6+i*.6)-t0-.1;e.style.opacity=pr(a,t,.25);e.style.transform=`translateX(${(1-pr(a,t,.45))*-200}px)`;});}};
+
+// ---- added 26 Dec 2026: wavehook, mixer, donut, spike ----
+B.wavehook={html:s=>`
+ <div class="q" id="wv" style="left:70px;top:330px;width:940px;height:420px;display:flex;align-items:center;gap:10px">${[...Array(36)].map(()=>`<i class="wb" style="display:block;flex:1;height:20px;background:#2EC4B6"></i>`).join('')}</div>
+ <div class="q orb pl" style="left:440px;top:440px;width:200px;height:200px;background:#E8A33D;color:#0F1416;display:flex;align-items:center;justify-content:center;font-size:90px">&#9654;</div>
+ <div class="q" style="left:70px;top:830px;width:940px">${s.lines.map((l,i)=>`<div class="h1 kw" style="font-size:96px;margin-bottom:6px">${l}</div>`).join('')}</div>
+ <div class="q lbl tm" style="left:70px;top:1330px;font-size:30px">00:00 / 00:30</div>`,
+ anim:(a,$,s,t0)=>{[...$.all('.wb')].forEach((e,i)=>{const on=pr(a,i*.02,.3);const h=30+Math.abs(Math.sin(a*6+i*.7)*Math.cos(a*2.3+i*.3))*360*on;e.style.height=h+'px';e.style.opacity=.35+.65*on;e.style.background=(i/36)<cl(a/3.6)?'#2EC4B6':'rgba(242,245,245,.25)';});
+  const pl=$('.pl');pl.style.transform=`scale(${back((a-.15)/.45)}) rotate(${(1-pr(a,.15,.5))*-90}deg)`;pl.style.opacity=a<2.4?1:1-pr(a,2.4,.3);
+  [...$.all('.kw')].forEach((e,i)=>{const k=pr(a,.35+i*.3,.4);e.style.opacity=k;e.style.transform=`translateY(${(1-k)*70}px)`;e.style.clipPath=`inset(0 0 ${100-k*100}% 0)`;});
+  const sec=Math.min(30,Math.floor(a*8));$('.tm').textContent='00:'+String(sec).padStart(2,'0')+' / 00:30';}};
+B.mixer={html:s=>`
+ <div class="q" style="left:70px;top:230px"><span class="tag">${s.tag}</span></div>
+ <div class="q h1 ti" style="left:70px;top:300px;font-size:70px;width:940px">${s.title}</div>
+ <div class="q card pb" style="left:70px;top:430px;width:940px;padding:26px 30px;font-size:34px;font-weight:600;display:flex;gap:16px;align-items:center"><span class="orb" style="color:#2EC4B6;font-size:22px">PROMPT</span><span class="pt"></span><span class="cu2" style="display:inline-block;width:4px;height:40px;background:#2EC4B6"></span></div>
+ <div class="q" style="left:70px;top:590px;width:940px">${s.tracks.map((t,i)=>`<div class="tr" style="display:flex;align-items:center;gap:20px;margin-bottom:22px"><div style="width:250px;font-size:32px;font-weight:800">${t}</div><div style="flex:1;height:110px;background:#121A1C;border:2px solid #2A3639;position:relative;overflow:hidden"><div class="clip" style="position:absolute;left:${[0,8,20,40][i]}%;top:12px;bottom:12px;width:0;background:${i==2?'#E8A33D':'#1D6F67'};display:flex;align-items:center;gap:4px;padding:0 8px;overflow:hidden">${[...Array(40)].map((_,k)=>`<i style="display:block;width:6px;flex-shrink:0;height:${20+Math.abs(Math.sin(k*1.7+i))*60}px;background:rgba(242,245,245,.75)"></i>`).join('')}</div></div></div>`).join('')}
+  <div class="q ph2" style="top:0;width:4px;height:${s.tracks.length*132}px;background:#F2F5F5;left:270px"></div></div>
+ <div class="q orb ns" style="left:240px;top:1180px;width:600px;text-align:center;font-size:62px;color:#E8A33D;border:7px solid #E8A33D;padding:14px 0">NO STUDIO</div>`,
+ anim:(a,$,s,t0)=>{$('.ti').style.opacity=pr(a,0,.4);$('.pb').style.opacity=pr(a,.15,.3);
+  const n=Math.floor(cl((a-.3)/1.6)*s.prompt.length);$('.pt').textContent=s.prompt.slice(0,n);$('.cu2').style.opacity=(Math.floor(a*3)%2)?1:0;
+  const keys=['effects','ambience','music','speech'];[...$.all('.tr')].forEach((e,i)=>{const t=wt(keys[i],t0,t0+2+i*.6)-t0;e.style.opacity=.35+.65*pr(a,t-.1,.25);e.querySelector('.clip').style.width=(eio((a-t)/.9)*[70,80,60,55][i])+'%';});
+  const tf=wt('effects',t0,t0+2)-t0;$('.ph2').style.left=(270+cl((a-tf)/6)*670)+'px';$('.ph2').style.opacity=a>tf?1:0;
+  const tn=wt('studio',t0,t0+7)-t0;const ns=$('.ns');ns.style.opacity=pr(a,tn-.2,.15);ns.style.transform=`rotate(-6deg) scale(${1.6-.6*eo((a-tn+.2)/.3)})`;}};
+B.donut={html:s=>`
+ <div class="q" style="left:70px;top:230px"><span class="tag">${s.tag}</span></div>
+ <div class="q h1 ti" style="left:70px;top:300px;font-size:72px;width:940px">${s.title}</div>
+ <svg class="q" style="left:190px;top:470px" width="700" height="700"><circle cx="350" cy="350" r="270" fill="none" stroke="rgba(242,245,245,.1)" stroke-width="70"/>
+  <circle id="dn" cx="350" cy="350" r="270" fill="none" stroke="#2EC4B6" stroke-width="70" transform="rotate(-90 350 350)" stroke-dasharray="1696" stroke-dashoffset="1696"/></svg>
+ <div class="q orb pc2" style="left:190px;top:720px;width:700px;text-align:center;font-size:150px;color:#2EC4B6">0%</div>
+ <div class="q lbl" style="left:190px;top:900px;width:700px;text-align:center;font-size:26px">OF FRONTIER MODEL COST</div>
+ <div class="q" style="left:70px;top:1210px;width:940px;display:flex;gap:20px">${s.chips.map(c=>`<div class="dc2 card" style="flex:1;padding:22px;font-size:34px;font-weight:800;text-align:center">${c}</div>`).join('')}</div>`,
+ anim:(a,$,s,t0)=>{$('.ti').style.opacity=pr(a,0,.4);const tc=wt('forty|percent|cost',t0,t0+2)-t0;const k=eio((a-Math.min(tc,1.2)+.4)/1.4);
+  $('#dn').style.strokeDashoffset=1696*(1-k*s.value/100);$('.pc2').textContent=Math.round(k*s.value)+'%';$('.pc2').style.transform=`scale(${.7+.3*back((a-.2)/.5)})`;
+  [...$.all('.dc2')].forEach((e,i)=>{const t=.4+i*.35;e.style.opacity=pr(a,t,.3);e.style.transform=`translateY(${(1-pr(a,t,.4))*80}px)`;});}};
+B.spike={html:s=>`
+ <div class="q" style="left:70px;top:230px"><span class="tag" style="background:#E8A33D">${s.tag}</span></div>
+ <div class="q h1 ti" style="left:70px;top:300px;font-size:70px;width:940px">${s.title}</div>
+ <div class="q orb ct2" style="left:70px;top:420px;font-size:170px;color:#E8A33D;line-height:1">+0%</div>
+ <div class="q lbl" style="left:76px;top:610px;font-size:26px">${s.label}</div>
+ <svg class="q" style="left:70px;top:680px" width="940" height="560"><g stroke="rgba(242,245,245,.1)">${[0,1,2,3,4].map(i=>`<line x1="0" x2="940" y1="${20+i*120}" y2="${20+i*120}"/>`).join('')}</g>
+  <path id="sp" d="M0 500 L120 496 L240 492 L360 488 L480 470 L600 420 L700 330 L780 210 L860 90 L930 24" fill="none" stroke="#E8A33D" stroke-width="10"/><circle id="sd" r="18" fill="#E8A33D"/>
+  <text x="0" y="550" fill="#C8D2D4" font-family="Orbitron" font-size="24">1 DEC</text><text x="940" y="550" text-anchor="end" fill="#C8D2D4" font-family="Orbitron" font-size="24">NOW</text></svg>
+ ${s.chips.map((c,i)=>`<div class="q sc2 card" style="left:${70+i*320}px;top:1270px;width:300px;padding:20px;font-size:30px;font-weight:800;text-align:center;border-color:#E8A33D">${c}</div>`).join('')}`,
+ init:$=>{const p=$('#sp');const L=p.getTotalLength();p.style.strokeDasharray=L;p.dataset.L=L;},
+ anim:(a,$,s,t0)=>{$('.ti').style.opacity=pr(a,0,.4);const tk=wt('thousand|percent|response',t0,t0+2.5)-t0;const k=eio((a-tk+.6)/2.2);
+  const p=$('#sp');p.style.strokeDashoffset=p.dataset.L*(1-k);const pt=p.getPointAtLength(p.dataset.L*k);$('#sd').setAttribute('cx',pt.x);$('#sd').setAttribute('cy',pt.y);$('#sd').style.opacity=k>0?1:0;
+  $('.ct2').textContent='+'+Math.round(Math.pow(k,2.2)*s.value).toLocaleString('en-US')+'%';$('.ct2').style.transform=`translateX(${Math.sin(a*40)*(k>.95&&k<1?4:0)}px)`;
+  const th=wt('hackers|AI',t0+1.5,t0+4)-t0;[...$.all('.sc2')].forEach((e,i)=>{const t=th+i*.3;e.style.opacity=pr(a,t,.25);e.style.transform=`scale(${back((a-t)/.35)})`;});}};
 
 const ELS=SC.map((s,i)=>{const d=document.createElement('div');d.className='sc';d.innerHTML=B[s.type].html(s);root.appendChild(d);
  const $=q=>d.querySelector(q);$.all=q=>d.querySelectorAll(q);if(B[s.type].init)B[s.type].init($);return {d,$};});

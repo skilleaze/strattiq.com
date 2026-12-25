@@ -42,6 +42,6 @@ for i, l in enumerate(lines):
                     "-ar", "24000", "-ac", "1", trim], check=True)
     d = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", trim], capture_output=True, text=True).stdout)
     starts.append(round(t, 3)); t += d; parts.append(trim); print("line", i, round(d, 2), flush=True)
-open(f"{out}/cat.txt", "w").write("".join(f"file '{p}'\n" for p in parts))
+open(f"{out}/cat.txt", "w").write("".join(f"file '{os.path.abspath(p)}'\n" for p in parts))
 subprocess.run(["ffmpeg", "-y", "-v", "error", "-f", "concat", "-safe", "0", "-i", f"{out}/cat.txt", f"{out}/voice.wav"], check=True)
 json.dump(starts, open(f"{out}/starts.json", "w")); print("voice", round(t, 2), "s")

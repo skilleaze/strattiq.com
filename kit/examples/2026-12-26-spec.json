@@ -1,0 +1,92 @@
+{
+ "design": "wire",
+ "slides": [
+  {
+   "kind": "cover",
+   "label": "AI Brief",
+   "kicker": "26 Dec 2026",
+   "ticker": "AI BRIEF  26 DEC 2026  THIS WEEK IN AI",
+   "title": "AI can now make your ads <span style='color:#2EC4B6'>sound good.</span> And hack you faster.",
+   "sub": "New audio in ChatGPT, a model built only for sales, and a security warning every business should read.",
+   "index": [
+    [
+     "ChatGPT makes sound",
+     "AUDIO"
+    ],
+    [
+     "A model built for sales",
+     "SALES"
+    ],
+    [
+     "AI attacks up 3,000%",
+     "SECURITY"
+    ]
+   ]
+  },
+  {
+   "kind": "news",
+   "num": "01",
+   "label": "AI Brief",
+   "ticker": "NEW TOOL  CHATGPT AND CODEX",
+   "source": "OPENAI  23 DEC",
+   "title": "ChatGPT now makes sound",
+   "stat": "4 types",
+   "statlabel": "sound effects, ambience, instrumental music and speech",
+   "meter": 100,
+   "facts": [
+    "Describe a sound and its timing, then ask for changes",
+    "On paid plans, starting with Go, web and desktop",
+    "No song lyrics, singing or voice cloning"
+   ],
+   "why": "Music beds and sound for your reels and ads, made in minutes without a studio."
+  },
+  {
+   "kind": "news",
+   "num": "02",
+   "label": "AI Brief",
+   "ticker": "NEW MODEL  SALES",
+   "source": "ACTIVELY AI  24 DEC",
+   "title": "ACT-1, a model built for sales",
+   "stat": "40%",
+   "statlabel": "of frontier model cost, the company says",
+   "meter": 40,
+   "facts": [
+    "Trained for sales emails and deal reasoning",
+    "Being tested now by design partners",
+    "Wider access expected in the coming weeks"
+   ],
+   "why": "AI that writes follow ups like your best salesperson is coming. Prepare your sales data."
+  },
+  {
+   "kind": "news",
+   "num": "03",
+   "label": "AI Brief",
+   "ticker": "SECURITY ALERT",
+   "source": "CLOUDFLARE  22 DEC",
+   "title": "AI attacks are surging",
+   "stat": "3,000%",
+   "statlabel": "rise in incident response calls since 1 December",
+   "meter": 100,
+   "facts": [
+    "Attackers now use autonomous AI hacking tools",
+    "Test and staging sites are hit first",
+    "Advice: list every domain and secure test systems"
+   ],
+   "why": "Your test sites and old domains are the weak spot. Secure them like your live site."
+  },
+  {
+   "kind": "cta",
+   "label": "AI Brief",
+   "ticker": "YOUR MOVE  AI BRIEF",
+   "big": "YOU?",
+   "title": "Which one will you <span style='background:#0F1416;color:#E8A33D;padding:0 14px'>try first?</span>",
+   "sub": "We are an AI consultancy in Dubai. We find what makes your business complex and make it simple with AI.",
+   "button": "Comment BRIEF for the free PDF",
+   "chips": [
+    "AUDIO",
+    "SALES",
+    "SECURITY"
+   ]
+  }
+ ]
+}
