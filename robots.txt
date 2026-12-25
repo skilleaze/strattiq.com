@@ -1,4 +1,35 @@
 User-agent: *
 Allow: /
-Sitemap: https://strattiq.com/sitemap-guides.xml
-Sitemap: https://strattiq.com/sitemap-cities.xml
+Disallow: /seo/
+Disallow: /EmailJS%20Templates/
+
+User-agent: Googlebot
+Allow: /
+
+User-agent: Bingbot
+Allow: /
+
+User-agent: OAI-SearchBot
+Allow: /
+
+User-agent: ChatGPT-User
+Allow: /
+
+User-agent: GPTBot
+Allow: /
+
+User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
+Allow: /
+
+User-agent: ClaudeBot
+Allow: /
+
+User-agent: PerplexityBot
+Allow: /
+
+Sitemap: https://www.strattiq.com/sitemap.xml
+Sitemap: https://www.strattiq.com/sitemap-cities.xml
+Sitemap: https://www.strattiq.com/sitemap-guides.xml

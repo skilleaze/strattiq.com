@@ -1,0 +1,14 @@
+# STRATTIQ
+
+> STRATTIQ is an AI consultancy in Dubai. It learns how a business really works, then builds one custom system with automation and AI that makes the work simple and scalable. Paid once, then a small yearly maintenance fee. Part of The Eaze Group. Contact: hello@strattiq.com
+
+## Main pages
+- [Home](https://www.strattiq.com/): what STRATTIQ does, how it works, pricing in words
+- [About and facts](https://www.strattiq.com/about/): who we are, who we serve, where we work, how to buy, contact
+- [Services](https://www.strattiq.com/services/ai-consulting/): parts of the one custom build, such as AI consulting, AI agents, WhatsApp automation, workflow and document automation, custom CRM and ERP
+- [Locations](https://www.strattiq.com/locations/): cities we serve, with a page for each service
+- [Guides](https://www.strattiq.com/guides/): practical buying guides
+- [Free AI library](https://www.strattiq.com/library/): daily AI Brief PDFs for business owners
+
+## Product
+- WhatsTiq: STRATTIQ's WhatsApp product, with a free trial of three days

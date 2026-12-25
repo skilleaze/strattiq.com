@@ -2,7 +2,7 @@
 const fill = (t, c, l = "") => t.replace(/\{c\}/g, c.name).replace(/\{l\}/g, l);
 export const B = {
  "name": "STRATTIQ",
- "site": "https://strattiq.com",
+ "site": "https://www.strattiq.com",
  "out": ".",
  "mode": "folder",
  "noDash": true,
