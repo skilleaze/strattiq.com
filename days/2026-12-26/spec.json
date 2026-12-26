@@ -1,0 +1,277 @@
+{
+ "series": "WhatsEaze explained",
+ "topic": "5 WhatsApp mistakes that quietly lose you customers",
+ "slides": [
+  {
+   "kind": "cover",
+   "chip": "Part 3",
+   "kicker": "WhatsEaze explained",
+   "title": "5 WhatsApp mistakes that <em>quietly</em> lose customers",
+   "size": 86,
+   "sub": "No one complains. They just stop replying and buy somewhere else.",
+   "chat": {
+    "name": "Nadia",
+    "status": "last seen yesterday",
+    "messages": [
+     {
+      "from": "them",
+      "text": "Hi, do you deliver to JLT?",
+      "time": "8:14 pm"
+     },
+     {
+      "from": "them",
+      "text": "Hello?",
+      "time": "8:52 pm"
+     },
+     {
+      "from": "me",
+      "text": "Hi Nadia, sorry for the late reply! Yes we do.",
+      "time": "10:05 am"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "chat",
+   "chip": "Part 3",
+   "kicker": "Mistake 1",
+   "title": "Replying the <em>next morning</em>",
+   "size": 64,
+   "points": [
+    "Late replies send buyers to someone faster",
+    "AI answers in seconds, day and night",
+    "In the customer's own language"
+   ],
+   "chat": {
+    "name": "Karim",
+    "status": "online",
+    "messages": [
+     {
+      "from": "them",
+      "text": "Is the 2 bedroom still free?",
+      "time": "11:20 pm"
+     },
+     {
+      "from": "ai",
+      "text": "Hi Karim! Yes, it is still available. Would you like a viewing this week?",
+      "time": "11:20 pm"
+     },
+     {
+      "from": "them",
+      "text": "Thursday evening?",
+      "time": "11:21 pm"
+     },
+     {
+      "from": "ai",
+      "text": "Thursday works. I will share the times with you.",
+      "time": "11:21 pm"
+     }
+    ]
+   },
+   "note": "Example chat, for illustration."
+  },
+  {
+   "kind": "chat",
+   "chip": "Part 3",
+   "kicker": "Mistake 2",
+   "title": "Never following <em>up</em>",
+   "size": 64,
+   "points": [
+    "Most sales are lost to silence",
+    "Auto follow-ups after 1, 3 and 7 days",
+    "They stop the moment the customer replies"
+   ],
+   "chat": {
+    "name": "Sara",
+    "status": "last seen today",
+    "messages": [
+     {
+      "from": "me",
+      "text": "Here are the prices you asked for.",
+      "time": "Mon"
+     },
+     {
+      "from": "ai",
+      "text": "Hi Sara, just checking you saw my last message. Happy to help whenever you're ready.",
+      "time": "Tue"
+     },
+     {
+      "from": "them",
+      "text": "Yes, sorry! Can you send more details?",
+      "time": "Tue"
+     }
+    ]
+   },
+   "note": "Example chat, for illustration."
+  },
+  {
+   "kind": "steps",
+   "chip": "Part 3",
+   "kicker": "Mistakes 3 to 5",
+   "title": "Three more silent <em>leaks</em>",
+   "size": 66,
+   "steps": [
+    {
+     "t": "Leads lost in the chat list",
+     "d": "Every new chat becomes a lead you can move from New lead to Converted.",
+     "n": "03"
+    },
+    {
+     "t": "Blasting offers too fast",
+     "d": "Send one by one at a natural pace, with a daily limit and opt-outs skipped.",
+     "n": "04"
+    },
+    {
+     "t": "Guessing what works",
+     "d": "See reply times, busy hours and conversion rate by source.",
+     "n": "05"
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "chip": "Part 3",
+   "title": "Stop losing customers to <em>silence.</em>",
+   "size": 84,
+   "sub": "Fast replies, follow-ups that chase for you and a clear lead board, on the number you already use.",
+   "button": "Start your free 7-day trial",
+   "button2": "Or book a free consultation",
+   "comment": "Comment TRIAL and we will send you the link"
+  }
+ ],
+ "demo": {
+  "user": "owner",
+  "start": "#/b/{B}/followups",
+  "lines": [
+   {
+    "say": "Most sales aren't lost to a no. They're lost to silence. Here's the fix.",
+    "head": "Most sales are lost to <em>silence</em>",
+    "do": [
+     [
+      "wait",
+      0.6
+     ]
+    ],
+    "zoom": [
+     0.5,
+     0.25,
+     1.12
+    ]
+   },
+   {
+    "say": "Open Follow-ups, tap Automatic, and pick No answer, chase three times.",
+    "head": "Pick a ready <em>follow-up</em>",
+    "do": [
+     [
+      "wait",
+      0.8
+     ],
+     [
+      "tap",
+      "button.seg:has-text(\"Automatic\")"
+     ],
+     [
+      "wait",
+      1.6
+     ],
+     [
+      "tap",
+      "button.fu-preset:has-text(\"No answer\")"
+     ]
+    ],
+    "zoom": [
+     0.5,
+     0.4,
+     1.15
+    ]
+   },
+   {
+    "say": "It goes to everyone in No answer, and stops the moment they reply.",
+    "head": "Stops the moment they <em>reply</em>",
+    "do": [
+     [
+      "wait",
+      0.3
+     ]
+    ],
+    "zoom": [
+     0.0,
+     0.4,
+     1.18
+    ]
+   },
+   {
+    "say": "Next, the messages. After one day, then three, then seven. Add a photo or a voice note too.",
+    "head": "Day 1, day 3, day <em>7</em>",
+    "do": [
+     [
+      "tap",
+      "button:has-text(\"Next\")"
+     ],
+     [
+      "wait",
+      2.2
+     ],
+     [
+      "scroll",
+      420
+     ],
+     [
+      "wait",
+      1.6
+     ],
+     [
+      "scroll",
+      420
+     ]
+    ],
+    "zoom": [
+     0.5,
+     0.4,
+     1.12
+    ]
+   },
+   {
+    "say": "Choose your sending hours, and where they go if they never reply.",
+    "head": "Only in your <em>sending hours</em>",
+    "do": [
+     [
+      "tap",
+      "button:has-text(\"Next\")"
+     ]
+    ],
+    "zoom": [
+     0.0,
+     0.38,
+     1.15
+    ]
+   },
+   {
+    "say": "Tap Turn on. Now every quiet lead gets chased for you, automatically.",
+    "head": "Quiet leads, chased <em>for you</em>",
+    "do": [
+     [
+      "wait",
+      0.3
+     ],
+     [
+      "tap",
+      "button:has-text(\"Turn on\")"
+     ]
+    ],
+    "zoom": [
+     0.5,
+     0.4,
+     1.12
+    ],
+    "zoom_at": 1.2,
+    "overlay": "tick",
+    "hold": 0.8
+   }
+  ],
+  "cta": {
+   "say": "Try it free for seven days, or book a free consultation. Comment TRIAL, and we'll send you the link.",
+   "title": "Turn on follow-ups <em style=\"font-style:normal;color:#FFD45C\">today</em>"
+  }
+ }
+}
