@@ -53,6 +53,9 @@ Draft text, waiting for Muneez's yes (one yes covers the list):
 | Bing Places, Apple Business | not created | only after the Google profile is confirmed | 2026-12-26 |
 
 ## Runs
+- 2026-12-26 Sat 05:46 run (AI search, second run today): health check passed (www and redirect, robots.txt, 3 sitemaps, all addresses on https://www.strattiq.com/, build 126 pages with no change except sitemap dates, which were not pushed; the two Library commits from the carousel task deployed fine). The day's direct answer and fact check were already done earlier today, so no further content change.
+- 2026-12-26 Sat: /library/ had no canonical link. Added it (c23eaa9), checked live at 390 and 1280 wide (no sideways scroll), sent with IndexNow (200).
+- 2026-12-26 Sat: listings: still waiting for Muneez's yes on the list and text (table now in "Listings"), so no follow up. Social profile texts still need the signed in browser. Nothing new for Muneez.
 - 2026-12-26 Sat (AI search): health check passed (site, www redirect, robots.txt, sitemaps, build of 126 pages, last Vercel deploy all fine). Rewrote the direct answer to "What does an AI consultant do?" to 56 words on /services/ai-consulting/ and the 8 city AI consulting pages (9 pages), checked, pushed (887171c), live and sent with IndexNow (200).
 - 2026-12-26 Sat: facts match on home page, /about/, llms.txt and Organization data (name, Dubai, hello@strattiq.com, one service, paid once plus yearly fee, sameAs). Social profile texts not checked: they need the signed in browser.
 - 2026-12-26 Sat: no listing to follow up. The listings list and text still wait for Muneez's yes (see Needs Muneez), so the table is empty.
