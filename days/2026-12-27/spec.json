@@ -1,0 +1,324 @@
+{
+ "series": "WhatsEaze explained",
+ "topic": "From first message to closed sale: the lead pipeline",
+ "slides": [
+  {
+   "kind": "cover",
+   "chip": "Part 4",
+   "kicker": "WhatsEaze explained",
+   "title": "From first message to <em>closed sale</em>",
+   "size": 86,
+   "sub": "A deep dive into the lead pipeline that builds itself from your WhatsApp chats.",
+   "chat": {
+    "name": "Omar",
+    "status": "online",
+    "messages": [
+     {
+      "from": "them",
+      "text": "Hi, I saw your ad for the townhouse. Still available?",
+      "time": "7:48 pm"
+     },
+     {
+      "from": "ai",
+      "text": "Hi Omar! Yes, it is. Would you like the floor plan and a viewing time?",
+      "time": "7:48 pm"
+     },
+     {
+      "from": "them",
+      "text": "Yes please, Saturday if possible",
+      "time": "7:50 pm"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "chat",
+   "chip": "Part 4",
+   "kicker": "Stage 1: capture",
+   "title": "Every new chat becomes a <em>lead</em>",
+   "size": 64,
+   "points": [
+    "Someone new messages you, they are added as a New lead",
+    "Tagged as from an ad, a campaign or organic",
+    "Ad leads are recognised from the ad's first message"
+   ],
+   "chat": {
+    "name": "Dana",
+    "status": "online",
+    "messages": [
+     {
+      "from": "them",
+      "text": "Hello! I saw your listing on Instagram",
+      "time": "9:12 am"
+     },
+     {
+      "from": "ai",
+      "text": "Hi Dana! Thanks for reaching out. Are you looking to rent or to buy?",
+      "time": "9:12 am"
+     },
+     {
+      "from": "them",
+      "text": "To rent, 2 bedrooms",
+      "time": "9:13 am"
+     }
+    ]
+   },
+   "note": "Example chat, for illustration."
+  },
+  {
+   "kind": "chat",
+   "chip": "Part 4",
+   "kicker": "Stage 2: move",
+   "title": "Walk each lead through the <em>stages</em>",
+   "size": 64,
+   "points": [
+    "New lead, Contacted, Interested, Follow-up",
+    "Then Converted, Rejected or No answer",
+    "Move them from the inbox or the Leads board"
+   ],
+   "chat": {
+    "name": "Yusuf",
+    "status": "last seen today",
+    "messages": [
+     {
+      "from": "me",
+      "text": "Here are three options in your budget.",
+      "time": "Tue"
+     },
+     {
+      "from": "them",
+      "text": "The second one looks great. Can we view it?",
+      "time": "Tue"
+     },
+     {
+      "from": "me",
+      "text": "Booked for Thursday at 5 pm.",
+      "time": "Wed"
+     },
+     {
+      "from": "them",
+      "text": "Perfect, see you then",
+      "time": "Wed"
+     }
+    ]
+   },
+   "note": "Example chat, for illustration."
+  },
+  {
+   "kind": "steps",
+   "chip": "Part 4",
+   "kicker": "Stage 3: measure and act",
+   "title": "Know what <em>converts</em>",
+   "size": 66,
+   "steps": [
+    {
+     "n": "01",
+     "t": "Conversion rate by source",
+     "d": "Analytics shows how many leads become customers from ads, campaigns and organic."
+    },
+    {
+     "n": "02",
+     "t": "Message a whole stage",
+     "d": "Send one message to everyone in a stage, with a photo, video or voice note."
+    },
+    {
+     "n": "03",
+     "t": "Follow-ups that chase for you",
+     "d": "Quiet leads get a nudge after a set number of days, and it stops when they reply."
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "chip": "Part 4",
+   "title": "Every lead, from hello to <em>sold.</em>",
+   "size": 84,
+   "sub": "Leads tagged by source, clear stages and your conversion rate, on the WhatsApp number you already use.",
+   "button": "Start your free 7-day trial",
+   "button2": "Or book a free consultation",
+   "comment": "Comment TRIAL and we will send you the link"
+  }
+ ],
+ "demo": {
+  "user": "owner",
+  "start": "#/b/{B}/leads",
+  "lines": [
+   {
+    "say": "Your Meta ad brings in forty enquiries overnight. So who follows up with each one?",
+    "head": "40 ad enquiries. Who <em>follows up</em>?",
+    "do": [
+     [
+      "wait",
+      0.8
+     ],
+     [
+      "tap",
+      "button:has-text(\"Board\")"
+     ],
+     [
+      "wait",
+      0.7
+     ],
+     [
+      "tap",
+      "button:has-text(\"Ads\")"
+     ]
+    ],
+    "zoom": [
+     0.0,
+     0.35,
+     1.1
+    ]
+   },
+   {
+    "say": "WhatsEaze tags every lead from your ad, right here in Leads.",
+    "head": "Every ad lead, <em>tagged</em>",
+    "do": [
+     [
+      "wait",
+      0.5
+     ],
+     [
+      "scroll",
+      500
+     ],
+     [
+      "wait",
+      1.2
+     ],
+     [
+      "scroll",
+      -500
+     ]
+    ],
+    "zoom": [
+     0.0,
+     0.45,
+     1.14
+    ]
+   },
+   {
+    "say": "Open Auto-assign leads, switch it on, and keep Meta ads ticked.",
+    "head": "Switch on <em>auto-assign</em>",
+    "do": [
+     [
+      "tap",
+      "button:has-text(\"Auto-assign leads\")"
+     ],
+     [
+      "wait",
+      1.4
+     ],
+     [
+      "tap",
+      "label:has-text(\"Assign new leads automatically\")"
+     ]
+    ],
+    "zoom": [
+     0.0,
+     0.3,
+     1.14
+    ]
+   },
+   {
+    "say": "Now pick who gets them. Laila, Anjana and Ravi.",
+    "head": "Pick your <em>agents</em>",
+    "do": [
+     [
+      "wait",
+      0.9
+     ],
+     [
+      "tap",
+      "label:has-text(\"Laila\")"
+     ],
+     [
+      "wait",
+      0.4
+     ],
+     [
+      "tap",
+      "label:has-text(\"Anjana\")"
+     ],
+     [
+      "wait",
+      0.4
+     ],
+     [
+      "tap",
+      "label:has-text(\"Ravi\")"
+     ]
+    ],
+    "zoom": [
+     0.0,
+     0.6,
+     1.12
+    ]
+   },
+   {
+    "say": "Tap Save. New leads are shared out one by one, in turn, so everyone gets a fair share.",
+    "head": "Shared out <em>in turn</em>",
+    "do": [
+     [
+      "tap",
+      "button:has-text(\"Save\")"
+     ],
+     [
+      "wait",
+      0.8
+     ],
+     [
+      "scroll",
+      300
+     ]
+    ],
+    "zoom": [
+     0.0,
+     0.72,
+     1.12
+    ],
+    "overlay": "tick"
+   },
+   {
+    "say": "Then filter the table by Laila, and see exactly which leads are hers.",
+    "head": "See who has <em>which lead</em>",
+    "do": [
+     [
+      "tap",
+      "text=Back"
+     ],
+     [
+      "wait",
+      0.8
+     ],
+     [
+      "tap",
+      "button:has-text(\"Table\")"
+     ],
+     [
+      "wait",
+      1.2
+     ],
+     [
+      "tap",
+      "label.lt-inline"
+     ],
+     [
+      "eval",
+      "(()=>{const s=document.querySelector('select[aria-label=\"Assigned to\"]');s.value='a0000000-0000-4000-8000-000000000002';s.dispatchEvent(new Event('change',{bubbles:true}))})()"
+     ]
+    ],
+    "zoom": [
+     0.0,
+     0.42,
+     1.1
+    ],
+    "hold": 0.6
+   }
+  ],
+  "cta": {
+   "say": "Try it free for seven days, or book a free consultation. Comment TRIAL, and we'll send you the link.",
+   "title": "Share out every lead <em style=\"font-style:normal;color:#FFD45C\">fairly</em>"
+  }
+ }
+}
