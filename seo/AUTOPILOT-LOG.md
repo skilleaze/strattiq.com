@@ -53,6 +53,15 @@ Draft text, waiting for Muneez's yes (one yes covers the list):
 | Bing Places, Apple Business | not created | only after the Google profile is confirmed | 2026-12-26 |
 
 ## Runs
+- 2026-12-27 Sun 05:46 run: health check passed (www 200, strattiq.com 308 to www, robots.txt, 3 sitemaps, all 134 sitemap addresses answer 200, build of 126 pages with no change except sitemap dates, which were not pushed, last deploy success, all addresses on https://www.strattiq.com/). No page changed today, so nothing sent with IndexNow.
+- 2026-12-27 Sun (social plan, not scheduled: posting is done by the "STRATTIQ daily AI carousel" task and this task must not post): ideas for week of 28 Dec: (1) teach: what an AI consultant does, from /services/ai-consulting/; (2) teach: where workflow automation saves time, from /services/workflow-automation/; (3) product: WhatsTiq three day free trial; (4) link: /guides/best-whatsapp-chatbot-for-business/; (5) question: which task in your business do you repeat every day. No phone or WhatsApp number in any post.
+- 2026-12-27 Sun: nothing new for Muneez. Tomorrow is Monday but the growth test is not due until 2027-01-11, so no new group opens.
+- Weekly summary, 21 to 27 Dec 2026:
+  1. Setup went live on 26 Dec: 8 cities with 13 services each (126 city and service pages), 4 First guides, /about facts page, /library, llms.txt, robots.txt open to AI search bots. All 134 sitemap addresses answer 200.
+  2. Google Search Console verified for https://www.strattiq.com/, 3 sitemaps read with Success, indexing asked for 5 pages. No clicks, views or indexed counts recorded yet: they need the signed in browser.
+  3. IndexNow works (200 on every send). Bing Webmaster Tools import from Search Console still waits for the browser.
+  4. Improvements: fuller direct answer on the 9 AI consulting pages, canonical link on /library, sameAs links to the social profiles in the Organization data.
+  5. Waiting on Muneez: the 4 questions, the yes on the listings text and list, and the in person and address check before any Google Business Profile work. Next growth test 2027-01-11, first Later guide not before 2027-01-26.
 - 2026-12-26 Sat 05:46 run (AI search, second run today): health check passed (www and redirect, robots.txt, 3 sitemaps, all addresses on https://www.strattiq.com/, build 126 pages with no change except sitemap dates, which were not pushed; the two Library commits from the carousel task deployed fine). The day's direct answer and fact check were already done earlier today, so no further content change.
 - 2026-12-26 Sat: /library/ had no canonical link. Added it (c23eaa9), checked live at 390 and 1280 wide (no sideways scroll), sent with IndexNow (200).
 - 2026-12-26 Sat: listings: still waiting for Muneez's yes on the list and text (table now in "Listings"), so no follow up. Social profile texts still need the signed in browser. Nothing new for Muneez.
