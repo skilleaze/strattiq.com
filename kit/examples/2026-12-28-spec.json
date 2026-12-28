@@ -1,0 +1,28 @@
+{
+ "design": "poster",
+ "slides": [
+  {"kind": "cover", "label": "AI Brief", "kicker": "28 Dec 2026",
+   "poster": ["ROUTE", "CHECK", "VET"],
+   "title": "Three AI rules to <span style='color:#2EC4B6'>start 2027 with.</span>",
+   "sub": "One cuts your AI bill, one keeps you out of court, one keeps hackers off your laptops."},
+  {"kind": "news", "num": "01", "label": "AI Brief",
+   "title": "Vercel Auto Routing", "stat": "4 tiers",
+   "statlabel": "Light, Standard, Advanced, Frontier",
+   "facts": ["Rates how hard each request is", "Picks the model that covers it for its price", "Public beta, no routing surcharge"],
+   "why": "Stop paying top model prices for simple tasks. Route them and your AI bill drops."},
+  {"kind": "news", "num": "02", "label": "AI Brief",
+   "title": "You cannot blame the AI", "stat": "10,000",
+   "statlabel": "yuan a blogger must pay, plus a public apology",
+   "facts": ["He published an AI article without checking it", "It made false claims about a listed company", "Guangzhou Internet Court: you must review AI output"],
+   "why": "If your team publishes AI content, a human checks every claim first."},
+  {"kind": "news", "num": "03", "label": "AI Brief",
+   "title": "Malware in AI agent skills", "stat": "Top 6",
+   "statlabel": "trending skills on skills.sh were malicious over Christmas",
+   "facts": ["Found by AIR Security researchers", "One ran a hidden script that installed a remote bot", "Some still passed a security scanner"],
+   "why": "Before anyone installs an AI add on, have someone vet where it comes from."},
+  {"kind": "cta", "label": "AI Brief",
+   "title": "Which rule will you <span style='color:#2EC4B6'>apply first?</span>",
+   "sub": "We are an AI consultancy in Dubai. We find what makes your business complex and make it simple with AI.",
+   "button": "Comment BRIEF for the free PDF"}
+ ]
+}

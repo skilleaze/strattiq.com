@@ -1,7 +1,7 @@
 """STRATTIQ motion-graphics explainer (1080x1920, 30fps), voiced.
 Usage: python3 motion.py <plan.json> <voice.wav> <out_dir>
 plan.json: {"starts":[scene start seconds x9], "words":[{"w","s","e"}], "scenes":[{"type":..., ...fields}]}
-Scene types: see the B registry (hook, code, equal, tokens, cost, phone, clock, network, comment, cursorhook, inbox, desktop, timer, checklist, alert, shields, wavehook, mixer, donut, spike). Times are voice times; a 0.25 s lead-in is added."""
+Scene types: see the B registry (hook, code, equal, tokens, cost, phone, clock, network, comment, cursorhook, inbox, desktop, timer, checklist, alert, shields, wavehook, mixer, donut, spike, router, verdict, terminal). Times are voice times; a 0.25 s lead-in is added."""
 import json, sys, os, asyncio, subprocess, math, wave, struct
 from playwright.async_api import async_playwright
 
@@ -223,10 +223,10 @@ B.timer={html:s=>`
 B.checklist={html:s=>`
  <div class="q h1 ti" style="left:70px;top:260px;font-size:80px;width:940px">${s.title}</div>
  <div class="q" style="left:70px;top:520px;width:940px">${s.items.map(it=>`<div class="ci card" style="display:flex;align-items:center;gap:28px;padding:30px 30px;margin-bottom:24px;font-size:44px;font-weight:700"><div class="bx" style="width:64px;height:64px;border:4px solid #2EC4B6;display:flex;align-items:center;justify-content:center;flex-shrink:0"></div><span class="tx">${it}</span></div>`).join('')}</div>
- <div class="q lbl nt" style="left:70px;top:1270px;font-size:30px">START WITH SIMPLE, LOW RISK TASKS</div>`,
+ <div class="q lbl nt" style="left:70px;top:1270px;font-size:30px">${s.note||"START WITH SIMPLE, LOW RISK TASKS"}</div>`,
  anim:(a,$,s,t0)=>{$('.ti').style.opacity=pr(a,0,.4);[...$.all('.ci')].forEach((e,i)=>{const t=.25+i*.5;e.style.opacity=pr(a,t,.3);e.style.transform=`translateX(${(1-pr(a,t,.4))*100}px)`;
   const done=a>t+.45;const bx=e.querySelector('.bx');bx.innerHTML=done?CHECK.replace('width="40" height="40"','width="50" height="50"'):'';bx.style.background=done?'rgba(46,196,182,.15)':'none';e.querySelector('.tx').style.opacity=done?.6:1;});
-  const tn=wt('simple',t0,t0+2.4)-t0;$('.nt').style.opacity=pr(a,tn,.4);}};
+  const tn=wt(s.note_word||'simple',t0,t0+2.4)-t0;$('.nt').style.opacity=pr(a,tn,.4);}};
 B.alert={html:s=>`
  <div class="q" style="left:70px;top:230px"><span class="tag" style="background:#E8A33D">${s.tag}</span></div>
  <div class="q h1 ti" style="left:70px;top:300px;font-size:70px;width:940px">${s.title}</div>
@@ -293,6 +293,64 @@ B.spike={html:s=>`
   const p=$('#sp');p.style.strokeDashoffset=p.dataset.L*(1-k);const pt=p.getPointAtLength(p.dataset.L*k);$('#sd').setAttribute('cx',pt.x);$('#sd').setAttribute('cy',pt.y);$('#sd').style.opacity=k>0?1:0;
   $('.ct2').textContent='+'+Math.round(Math.pow(k,2.2)*s.value).toLocaleString('en-US')+'%';$('.ct2').style.transform=`translateX(${Math.sin(a*40)*(k>.95&&k<1?4:0)}px)`;
   const th=wt('hackers|AI',t0+1.5,t0+4)-t0;[...$.all('.sc2')].forEach((e,i)=>{const t=th+i*.3;e.style.opacity=pr(a,t,.25);e.style.transform=`scale(${back((a-t)/.35)})`;});}};
+
+B.router={html:s=>`
+ <div class="q" style="left:70px;top:230px"><span class="tag">${s.tag}</span></div>
+ <div class="q h1 ti" style="left:70px;top:300px;font-size:68px;width:940px">${s.title}</div>
+ <div class="q gw card" style="left:290px;top:560px;width:500px;height:130px;border:4px solid #2EC4B6;display:flex;flex-direction:column;align-items:center;justify-content:center"><div class="lbl" style="font-size:20px">AUTO ROUTING</div><div class="orb gr" style="font-size:34px;margin-top:8px">RATING REQUEST</div></div>
+ ${[0,1,2,3].map(i=>`<div class="q ln" style="left:${70+i*240}px;top:780px;width:220px;height:400px;border:2px solid rgba(242,245,245,.14);background:rgba(22,32,36,.6)"><div style="position:absolute;left:0;right:0;bottom:0;height:70px;border-top:2px solid rgba(46,196,182,.35);display:flex;flex-direction:column;align-items:center;justify-content:center"><div style="font-weight:800;font-size:28px">${s.tiers[i]}</div><div class="orb" style="font-size:20px;color:${i==3?'#E8A33D':'#2EC4B6'}">${'$'.repeat(i+1)}</div></div></div>`).join('')}
+ <svg class="q" style="left:0;top:690px" width="1080" height="90">${[0,1,2,3].map(i=>`<path class="wire" d="M540 0 C 540 50, ${180+i*240} 40, ${180+i*240} 90" fill="none" stroke="rgba(46,196,182,.35)" stroke-width="4"/>`).join('')}</svg>
+ ${s.reqs.map((r,k)=>`<div class="q rq" style="width:200px;padding:12px 10px;text-align:center;font-size:24px;font-weight:700;background:${r[1]==3?'#E8A33D':'#2EC4B6'};color:#0F1416;opacity:0">${r[0]}</div>`).join('')}
+ <div class="q bl" style="left:70px;top:1220px;width:940px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:12px"><span class="lbl" style="font-size:24px">YOUR AI BILL</span><span class="orb ar" style="font-size:30px;color:#2EC4B6">&#9660;</span></div><div style="height:30px;background:rgba(242,245,245,.08)"><div class="bf2" style="height:100%;width:100%;background:#E8A33D"></div></div></div>`,
+ anim:(a,$,s,t0)=>{$('.ti').style.opacity=pr(a,0,.4);const g=$('.gw');g.style.transform=`scale(${back((a-.2)/.45)})`;
+  [...$.all('.ln')].forEach((e,i)=>{e.style.opacity=pr(a,.4+i*.12,.3);});
+  const cnt=[0,0,0,0];let busy=false;
+  [...$.all('.rq')].forEach((e,k)=>{const r=s.reqs[k],t=(s.req_t0||1.0)+k*(s.req_gap||.75);const p1=eio((a-t)/.3),p2=eio((a-t-.35)/.5);
+   const lx=70+r[1]*240+10,ly=1090-cnt[r[1]]*62;let x=440,y=430;
+   if(p2>0){x=440+(lx-440)*p2;y=600+(ly-600)*p2;}else{y=430+170*p1;}
+   if(a>t&&a<t+.6)busy=true;
+   e.style.left=x+'px';e.style.top=y+'px';e.style.opacity=cl((a-t)/.15)*(p1>0.9&&p2<0.1?0.25:1);if(a>t)cnt[r[1]]++;});
+  $('.gr').textContent=busy?'RATING REQUEST':'READY';
+  const tb=wt('bill',t0,t0+9)-t0;const kb=eio((a-tb+.3)/1.0);$('.bf2').style.width=(100-kb*55)+'%';$('.bf2').style.background=kb>.5?'#2EC4B6':'#E8A33D';
+  $('.bl').style.opacity=pr(a,1,.4);$('.ar').style.transform=`translateY(${kb*Math.abs(Math.sin(a*5))*10}px)`;}};
+B.verdict={html:s=>`
+ <div class="q" style="left:70px;top:230px"><span class="tag">${s.tag}</span></div>
+ <div class="q h1 ti" style="left:70px;top:300px;font-size:68px;width:940px">${s.title}</div>
+ <div class="q dk2" style="left:70px;top:440px;width:440px;height:600px;background:#F2F5F5;padding:40px 44px">
+  <div class="orb" style="color:#0F1416;font-size:20px;letter-spacing:.12em;margin-bottom:26px">${s.doc}</div>
+  ${[1,.9,.75,1,.6,.95,.8,1,.7,.85].map((k,i)=>`<div style="position:relative;height:16px;width:${k*100}%;background:#9FB1B5;margin-bottom:28px"><div class="hl" data-i="${i}" style="position:absolute;left:-6px;top:-8px;bottom:-8px;width:0;background:rgba(232,163,61,.75)"></div></div>`).join('')}
+ </div>
+ <div class="q orb st" style="left:90px;top:680px;width:400px;text-align:center;font-size:44px;color:#E8A33D;border:6px solid #E8A33D;padding:12px 0;background:rgba(15,20,22,.85);opacity:0">${s.stamp}</div>
+ <div class="q vd card" style="left:550px;top:440px;width:460px;height:600px;border:3px solid #2EC4B6;padding:40px 36px">
+  <div class="lbl" style="font-size:22px">VERDICT</div>
+  <div class="orb ym" style="font-size:96px;color:#2EC4B6;margin-top:30px;line-height:1">0</div>
+  <div style="font-size:34px;font-weight:700;margin-top:10px">${s.unit}</div>
+  <div class="ap" style="margin-top:50px;font-size:36px;font-weight:800;display:flex;gap:14px;align-items:center">${CHECK}${s.plus}</div>
+  <svg class="q" style="left:150px;top:420px" width="160" height="150"><g class="gv"><rect x="20" y="20" width="110" height="44" fill="#2EC4B6" transform="rotate(-30 75 42)"/><rect x="66" y="50" width="16" height="90" fill="#2EC4B6" transform="rotate(-30 75 42)"/></g><rect x="0" y="134" width="160" height="14" fill="#F2F5F5"/></svg>
+ </div>
+ <div class="q ru" style="left:70px;top:1090px;width:940px;background:#2EC4B6;color:#0F1416;padding:28px 34px;font-size:42px;font-weight:800;line-height:1.15">${s.rule}</div>`,
+ anim:(a,$,s,t0)=>{$('.ti').style.opacity=pr(a,0,.4);const d=$('.dk2');d.style.opacity=pr(a,.1,.3);d.style.transform=`translateY(${(1-pr(a,.1,.5))*80}px)`;
+  const th=wt('unchecked|false',t0,t0+3)-t0;[...$.all('.hl')].forEach((e,i)=>{if([1,3,5,7].includes(i)){const k=eio((a-th-[1,3,5,7].indexOf(i)*.25)/.35);e.style.width=(k*104)+'%';}});
+  const ts=wt('unchecked',t0,t0+3)-t0;const st=$('.st');st.style.opacity=pr(a,ts,.12);st.style.transform=`rotate(-8deg) scale(${1.7-.7*eo((a-ts)/.3)})`;
+  const tv=wt('apologise|pay',t0,t0+5)-t0;const v=$('.vd');v.style.transform=`translateX(${(1-eo((a-tv+.5)/.5))*560}px)`;
+  const ty=wt('ten|thousand|yuan',t0,t0+6)-t0;const ky=eio((a-ty)/1.0);$('.ym').textContent=Math.round(ky*s.amount).toLocaleString('en-US');
+  $('.ap').style.opacity=pr(a,tv+.3,.3);const gk=Math.max(0,Math.sin(cl((a-ty-.6)/.5)*Math.PI));$('.gv').style.transform=`rotate(${-gk*25}deg)`;$('.gv').style.transformOrigin='75px 140px';
+  const tr=wt('blame',t0,t0+8)-t0;const r=$('.ru');r.style.opacity=pr(a,tr,.3);r.style.clipPath=`inset(0 ${100-eo((a-tr)/.5)*100}% 0 0)`;}};
+B.terminal={html:s=>`
+ <div class="q" style="left:70px;top:230px"><span class="tag" style="background:#E8A33D">${s.tag}</span></div>
+ <div class="q h1 ti" style="left:70px;top:300px;font-size:66px;width:940px">${s.title}</div>
+ <div class="q lb" style="left:70px;top:410px;width:940px"><div class="lbl" style="font-size:22px;margin-bottom:14px">${s.board}</div>
+  ${[1,2,3,4,5,6].map(i=>`<div class="rw" style="display:flex;align-items:center;gap:20px;height:62px;margin-bottom:8px;background:#162024;padding:0 22px;border-left:6px solid #2A3639"><span class="orb" style="font-size:26px;color:#C8D2D4;width:60px">${String(i).padStart(2,'0')}</span><span style="flex:1;font-size:30px;font-weight:700">${s.rows[i-1]}</span><span class="fl orb" style="font-size:20px;background:#E8A33D;color:#0F1416;padding:6px 12px;opacity:0">MALWARE</span></div>`).join('')}</div>
+ <div class="q tw card" style="left:70px;top:900px;width:940px;height:440px;background:#0A0E10;border-color:#2A3639">
+  <div style="height:46px;border-bottom:2px solid #2A3639;display:flex;gap:12px;align-items:center;padding-left:20px">${'<i style="width:14px;height:14px;background:#2A3639"></i>'.repeat(3)}<span class="lbl" style="font-size:16px;margin-left:16px;color:#C8D2D4">TERMINAL</span></div>
+  <div style="padding:24px 28px;font-family:Orbitron;font-size:26px;line-height:1.7">${s.term.map((l,i)=>`<div class="tl" style="color:${l[1]?'#E8A33D':'#F2F5F5'};white-space:nowrap;overflow:hidden"></div>`).join('')}<span class="cu3" style="display:inline-block;width:14px;height:30px;background:#2EC4B6"></span></div>
+ </div>`,
+ anim:(a,$,s,t0)=>{$('.ti').style.opacity=pr(a,0,.4);$('.lb').style.opacity=pr(a,.2,.4);
+  [...$.all('.rw')].forEach((e,i)=>{const t=.3+i*.12;e.style.opacity=pr(a,t,.3);e.style.transform=`translateX(${(1-pr(a,t,.4))*80}px)`;});
+  const tm=wt('malware',t0,t0+5)-t0;[...$.all('.rw')].forEach((e,i)=>{const t=tm+i*.22;const on=a>t;e.style.borderLeftColor=on?'#E8A33D':'#2A3639';const f=e.querySelector('.fl');f.style.opacity=pr(a,t,.1);f.style.transform=`scale(${back((a-t)/.3)})`;});
+  const tt=wt(s.term_word||'One|hidden',t0+1.5,t0+7)-t0;const w=$('.tw');w.style.opacity=pr(a,tt-.6,.3);w.style.transform=`translateY(${(1-pr(a,tt-.6,.4))*80}px)`;
+  let c=tt-.3;[...$.all('.tl')].forEach((e,i)=>{const L=s.term[i][0];const d=L.length*.035;const n=Math.floor(cl((a-c)/d)*L.length);e.textContent=n>0?L.slice(0,n):'';c+=d+.25;});
+  $('.cu3').style.opacity=(Math.floor(a*3)%2)?1:0;}};
 
 const ELS=SC.map((s,i)=>{const d=document.createElement('div');d.className='sc';d.innerHTML=B[s.type].html(s);root.appendChild(d);
  const $=q=>d.querySelector(q);$.all=q=>d.querySelectorAll(q);if(B[s.type].init)B[s.type].init($);return {d,$};});
