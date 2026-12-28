@@ -1,0 +1,404 @@
+{
+ "story": {
+  "exag": 0.6,
+  "cast": {
+   "sara": {
+    "skin": "tan",
+    "hair": "bun",
+    "hair_col": "#3B2416",
+    "top": "#E8577E",
+    "apron": "#2E7D5B"
+   },
+   "omar": {
+    "skin": "brown",
+    "hair": "short+beard",
+    "hair_col": "#1E1512",
+    "top": "#2F80ED"
+   }
+  },
+  "lines": [
+   {
+    "say": "Sara lost a wedding order last month. And she never even said no.",
+    "hook": true,
+    "head": "She lost the sale <em>without saying no</em>",
+    "scene": {
+     "set": "shop",
+     "chars": [
+      {
+       "who": "sara",
+       "at": "center",
+       "pose": "phone",
+       "moods": [
+        [
+         0,
+         "worried"
+        ],
+        [
+         2.2,
+         "sad"
+        ]
+       ]
+      }
+     ],
+     "stamp": {
+      "at": 0.25,
+      "text": "Sale lost",
+      "y": 120
+     }
+    }
+   },
+   {
+    "say": "Omar messages her flower shop about flowers for his wedding.",
+    "head": "A customer <em>reaches out</em>",
+    "scene": {
+     "set": {
+      "left": "home",
+      "right": "shop"
+     },
+     "chars": [
+      {
+       "who": "omar",
+       "at": "left",
+       "pose": "phone",
+       "moods": [
+        [
+         0,
+         "happy"
+        ]
+       ]
+      },
+      {
+       "who": "sara",
+       "at": "right",
+       "pose": "phone",
+       "moods": [
+        [
+         0,
+         "neutral"
+        ],
+        [
+         1.6,
+         "happy"
+        ]
+       ],
+       "buzz": [
+        [
+         1.2,
+         2.2
+        ]
+       ]
+      }
+     ],
+     "chat": [
+      {
+       "from": "them",
+       "text": "Hi! Do you do wedding flowers?",
+       "time": "7:40 pm",
+       "at": 1.0
+      }
+     ]
+    }
+   },
+   {
+    "say": "Sara replies, I'll send you prices. Then the shop gets busy.",
+    "head": "Then the shop gets <em>busy</em>",
+    "scene": {
+     "set": "shop",
+     "chars": [
+      {
+       "who": "sara",
+       "at": "right",
+       "pose": "idle",
+       "moods": [
+        [
+         0,
+         "happy"
+        ],
+        [
+         2.4,
+         "worried"
+        ]
+       ]
+      }
+     ],
+     "chat": [
+      {
+       "from": "me",
+       "text": "Yes! I'll send you prices",
+       "time": "7:41 pm",
+       "at": 0.5
+      }
+     ],
+     "walkers": [
+      {
+       "at": 1.9,
+       "x": 20,
+       "top": "#F59E0B",
+       "hair": "long",
+       "skin": "light"
+      },
+      {
+       "at": 2.3,
+       "x": 230,
+       "top": "#8B5CF6",
+       "hair": "curly",
+       "skin": "deep"
+      }
+     ]
+    }
+   },
+   {
+    "say": "One day passes. Then three. Then a whole week. Nobody follows up.",
+    "head": "Day 1. Day 3. Day 7. <em>Silence.</em>",
+    "scene": {
+     "set": "home",
+     "night": true,
+     "chars": [
+      {
+       "who": "omar",
+       "at": "center",
+       "pose": "phone",
+       "moods": [
+        [
+         0,
+         "neutral"
+        ],
+        [
+         1.6,
+         "worried"
+        ],
+        [
+         3.0,
+         "sad"
+        ]
+       ]
+      }
+     ],
+     "days": [
+      [
+       0.2,
+       "Day 1"
+      ],
+      [
+       1.4,
+       "Day 3"
+      ],
+      [
+       2.6,
+       "Day 7"
+      ]
+     ]
+    }
+   },
+   {
+    "say": "So Omar books another florist. And Sara never finds out why.",
+    "head": "The sale goes <em>somewhere else</em>",
+    "scene": {
+     "set": {
+      "left": "home",
+      "right": "shop"
+     },
+     "chars": [
+      {
+       "who": "omar",
+       "at": "left",
+       "pose": "phone",
+       "moods": [
+        [
+         0,
+         "neutral"
+        ]
+       ]
+      },
+      {
+       "who": "sara",
+       "at": "right",
+       "pose": "idle",
+       "moods": [
+        [
+         0,
+         "neutral"
+        ],
+        [
+         2.0,
+         "shock"
+        ]
+       ]
+      }
+     ],
+     "chat": [
+      {
+       "from": "them",
+       "text": "Found another florist. Thanks anyway",
+       "time": "Day 8",
+       "at": 0.6
+      }
+     ],
+     "stamp": {
+      "at": 2.0,
+      "text": "Sale lost"
+     }
+    }
+   },
+   {
+    "say": "Now, the same story. With WhatsEaze.",
+    "head": "Let's <em>rewind</em>",
+    "scene": {
+     "type": "rewind",
+     "text": "Same story. <em>With WhatsEaze.</em>"
+    }
+   },
+   {
+    "say": "Sara is still busy. But one day later, WhatsEaze follows up for her.",
+    "head": "WhatsEaze <em>follows up</em> for her",
+    "scene": {
+     "set": {
+      "left": "home",
+      "right": "shop"
+     },
+     "chars": [
+      {
+       "who": "omar",
+       "at": "left",
+       "pose": "phone",
+       "moods": [
+        [
+         0,
+         "neutral"
+        ],
+        [
+         2.6,
+         "happy"
+        ]
+       ],
+       "buzz": [
+        [
+         2.0,
+         3.0
+        ]
+       ]
+      },
+      {
+       "who": "sara",
+       "at": "right",
+       "pose": "idle",
+       "moods": [
+        [
+         0,
+         "worried"
+        ]
+       ]
+      }
+     ],
+     "chat": [
+      {
+       "from": "auto",
+       "label": "Automatic follow-up, day 1",
+       "text": "Hi Omar, did you get a chance to see our wedding prices?",
+       "time": "Day 1",
+       "at": 1.8
+      }
+     ]
+    }
+   },
+   {
+    "say": "Omar replies straight away, and the follow-ups stop by themselves.",
+    "head": "He replies. Follow-ups <em>stop</em>",
+    "scene": {
+     "set": {
+      "left": "home",
+      "right": "shop"
+     },
+     "chars": [
+      {
+       "who": "omar",
+       "at": "left",
+       "pose": "phone",
+       "moods": [
+        [
+         0,
+         "happy"
+        ]
+       ]
+      },
+      {
+       "who": "sara",
+       "at": "right",
+       "pose": "phone",
+       "moods": [
+        [
+         0,
+         "neutral"
+        ],
+        [
+         2.0,
+         "happy"
+        ]
+       ],
+       "buzz": [
+        [
+         1.4,
+         2.2
+        ]
+       ]
+      }
+     ],
+     "chat": [
+      {
+       "from": "them",
+       "text": "Yes! Love it. Can we book a call?",
+       "time": "Day 1",
+       "at": 0.5
+      }
+     ],
+     "notif": {
+      "at": 1.6,
+      "title": "Omar replied",
+      "text": "Follow-ups stopped. Over to you, Sara"
+     }
+    }
+   },
+   {
+    "say": "Most sales aren't lost to a no. They're lost to silence.",
+    "head": "Most sales are lost to <em>silence</em>",
+    "scene": {
+     "set": "shop",
+     "chars": [
+      {
+       "who": "sara",
+       "at": "left",
+       "pose": "wave",
+       "moods": [
+        [
+         0,
+         "happy"
+        ]
+       ]
+      },
+      {
+       "who": "omar",
+       "at": "right",
+       "pose": "idle",
+       "moods": [
+        [
+         0,
+         "happy"
+        ]
+       ]
+      }
+     ],
+     "stamp": {
+      "at": 0.8,
+      "text": "Booked",
+      "color": "green"
+     },
+     "confetti": 0.9
+    }
+   }
+  ],
+  "cta": {
+   "say": "Let WhatsEaze follow up for you. Try it free for seven days, or book a free consultation. Comment TRIAL, and we'll send you the link.",
+   "title": "Never lose a sale to <em>silence</em> again"
+  }
+ }
+}

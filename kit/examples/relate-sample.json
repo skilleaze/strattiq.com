@@ -1,0 +1,157 @@
+{
+ "relate": {
+  "cast": {
+   "maya": {
+    "skin": "light",
+    "hair": "long",
+    "hair_col": "#6B3A1E",
+    "top": "#14B8A6"
+   },
+   "ali": {
+    "skin": "tan",
+    "hair": "short",
+    "hair_col": "#1E1512",
+    "top": "#F59E0B"
+   },
+   "zara": {
+    "skin": "deep",
+    "hair": "curly",
+    "hair_col": "#1A1210",
+    "top": "#8B5CF6"
+   }
+  },
+  "slides": [
+   {
+    "kind": "cover",
+    "chip": "Part 6",
+    "kicker": "Every business owner knows this",
+    "title": "3 WhatsApp moments every owner has <em>lived</em>",
+    "size": 82,
+    "sub": "Which one happened to you this week?",
+    "scene": {
+     "set": "home",
+     "night": true,
+     "badge": "11:47 pm",
+     "chars": [
+      {
+       "who": "maya",
+       "at": "center",
+       "pose": "phone",
+       "mood": "worried",
+       "buzz": true
+      }
+     ],
+     "chat": [
+      {
+       "from": "them",
+       "text": "Hi, are you open tomorrow?",
+       "time": "11:47 pm"
+      }
+     ]
+    }
+   },
+   {
+    "kind": "moment",
+    "chip": "Part 6",
+    "kicker": "Moment 1",
+    "title": "“How much?” at <em>11:52 pm</em>",
+    "scene": {
+     "set": "home",
+     "night": true,
+     "badge": "11:52 pm",
+     "chars": [
+      {
+       "who": "maya",
+       "at": "center",
+       "pose": "phone",
+       "mood": "worried",
+       "buzz": true
+      }
+     ],
+     "chat": [
+      {
+       "from": "them",
+       "text": "How much for a cut and colour?",
+       "time": "11:52 pm"
+      }
+     ]
+    },
+    "fix": "WhatsEaze replies in seconds, using only the prices you gave it."
+   },
+   {
+    "kind": "moment",
+    "chip": "Part 6",
+    "kicker": "Moment 2",
+    "title": "“I'll send you the details” <em>...then you forget</em>",
+    "size": 64,
+    "scene": {
+     "set": {
+      "left": "home",
+      "right": "salon"
+     },
+     "chars": [
+      {
+       "who": "ali",
+       "at": "left",
+       "pose": "phone",
+       "mood": "neutral"
+      },
+      {
+       "who": "maya",
+       "at": "right",
+       "pose": "idle",
+       "mood": "worried"
+      }
+     ],
+     "chat": [
+      {
+       "from": "me",
+       "text": "I'll send you the details!",
+       "time": "Mon"
+      },
+      {
+       "from": "them",
+       "text": "Still waiting...",
+       "time": "Fri"
+      }
+     ]
+    },
+    "fix": "Automatic follow-ups on day 1, 3 and 7. They stop the moment the customer replies."
+   },
+   {
+    "kind": "moment",
+    "chip": "Part 6",
+    "kicker": "Moment 3",
+    "title": "A 2-minute voice note in a <em>busy salon</em>",
+    "size": 66,
+    "scene": {
+     "set": "salon",
+     "chars": [
+      {
+       "who": "maya",
+       "at": "center",
+       "pose": "phone",
+       "mood": "shock",
+       "buzz": true
+      }
+     ],
+     "chat": [
+      {
+       "from": "them",
+       "text": "Voice message  0:00 / 2:14",
+       "time": "3:10 pm"
+      }
+     ]
+    },
+    "fix": "It listens to voice notes and replies in the customer's own language."
+   },
+   {
+    "kind": "cta",
+    "chip": "Part 6",
+    "title": "Which one happens to <em>you</em> most?",
+    "size": 88,
+    "sub": "Tell us in the comments. Then let WhatsEaze handle all three, on the number you already use."
+   }
+  ]
+ }
+}
