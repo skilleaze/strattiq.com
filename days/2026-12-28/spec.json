@@ -1,0 +1,317 @@
+{
+ "series": "WhatsEaze explained",
+ "topic": "5 myths about WhatsApp automation",
+ "slides": [
+  {
+   "kind": "cover",
+   "chip": "Part 5",
+   "kicker": "WhatsEaze explained: myth vs fact",
+   "title": "5 myths about WhatsApp <em>automation</em>",
+   "size": 88,
+   "sub": "What most people believe, and what actually happens when WhatsEaze answers your chats.",
+   "chat": {
+    "name": "Noura",
+    "status": "online",
+    "messages": [
+     {
+      "from": "them",
+      "text": "Is this an automatic reply? It was so quick",
+      "time": "8:05 pm"
+     },
+     {
+      "from": "ai",
+      "text": "I'm an assistant replying for the team, Noura. Happy to help. What are you looking for?",
+      "time": "8:05 pm"
+     },
+     {
+      "from": "them",
+      "text": "Oh nice! A 1 bedroom near the beach",
+      "time": "8:06 pm"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "chat",
+   "chip": "Part 5",
+   "kicker": "Myth 1: you need a new number",
+   "title": "Fact: keep the number you <em>already use</em>",
+   "size": 62,
+   "points": [
+    "Link it with a QR code, like WhatsApp Web",
+    "No WhatsApp Business API, no approval wait",
+    "Your chats and contacts stay where they are"
+   ],
+   "chat": {
+    "name": "Karim",
+    "status": "online",
+    "messages": [
+     {
+      "from": "them",
+      "text": "Hi, I messaged you here last month about a villa",
+      "time": "10:14 am"
+     },
+     {
+      "from": "ai",
+      "text": "Hi Karim, welcome back! Is it still the 3 bedroom villa you asked about?",
+      "time": "10:14 am"
+     },
+     {
+      "from": "them",
+      "text": "Yes, is it still free?",
+      "time": "10:15 am"
+     }
+    ]
+   },
+   "note": "Example chat, for illustration."
+  },
+  {
+   "kind": "chat",
+   "chip": "Part 5",
+   "kicker": "Myth 2: it replies to everyone",
+   "title": "Fact: it knows when to <em>stay quiet</em>",
+   "size": 62,
+   "points": [
+    "People saved in your phone are skipped",
+    "If you already replied, it does not reply again",
+    "Switch the AI off for any chat, any time"
+   ],
+   "chat": {
+    "name": "Mum",
+    "status": "online",
+    "messages": [
+     {
+      "from": "them",
+      "text": "Are you coming for dinner tonight?",
+      "time": "6:20 pm"
+     },
+     {
+      "from": "me",
+      "text": "Yes, I'll be there by 8",
+      "time": "6:31 pm"
+     },
+     {
+      "from": "them",
+      "text": "Perfect, see you then",
+      "time": "6:32 pm"
+     }
+    ]
+   },
+   "note": "Saved contact, so the AI stays out of it. Example chat."
+  },
+  {
+   "kind": "steps",
+   "chip": "Part 5",
+   "kicker": "Myth vs fact",
+   "title": "Three more myths, <em>busted</em>",
+   "size": 66,
+   "steps": [
+    {
+     "n": "03",
+     "t": "Myth: it makes up answers",
+     "d": "Fact: it only uses the facts you give it and never invents prices. If it doesn't know, it alerts you."
+    },
+    {
+     "n": "04",
+     "t": "Myth: it fools your customers",
+     "d": "Fact: if someone sincerely asks, it says it's an assistant replying for you."
+    },
+    {
+     "n": "05",
+     "t": "Myth: it only speaks English",
+     "d": "Fact: it replies in the customer's own language, from Arabic and Hindi to Tagalog and French."
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "chip": "Part 5",
+   "title": "Automation that still sounds like <em>you.</em>",
+   "size": 80,
+   "sub": "Your own number, honest answers and smart silences, in your customer's language.",
+   "button": "Start your free 7-day trial",
+   "button2": "Or book a free consultation",
+   "comment": "Comment TRIAL and we will send you the link"
+  }
+ ],
+ "demo": {
+  "user": "owner",
+  "start": "#/b/{B}/inbox",
+  "lines": [
+   {
+    "say": "Automation makes you sound like a robot? Let's put that to the test.",
+    "head": "Does automation sound like a <em>robot</em>?",
+    "do": [
+     [
+      "wait",
+      1.2
+     ],
+     [
+      "scroll",
+      300
+     ],
+     [
+      "wait",
+      0.8
+     ],
+     [
+      "scroll",
+      -300
+     ]
+    ],
+    "zoom": [
+     0.5,
+     0.35,
+     1.1
+    ]
+   },
+   {
+    "say": "Layla asked about a listing. The reply is short, warm, and asks just one question.",
+    "head": "Short, warm, <em>one question</em>",
+    "do": [
+     [
+      "tap",
+      ".wa-row:has-text(\"Layla Mansour\")"
+     ],
+     [
+      "wait",
+      0.6
+     ]
+    ],
+    "zoom": [
+     0.5,
+     0.24,
+     1.1
+    ],
+    "zoom_at": 1.0
+   },
+   {
+    "say": "That's because you tell it how you text, in plain words.",
+    "head": "You tell it <em>how you text</em>",
+    "do": [
+     [
+      "goto",
+      "#/b/{B}"
+     ],
+     [
+      "wait",
+      0.6
+     ],
+     [
+      "tap",
+      "button.ov-tile:has-text(\"About your business\")"
+     ],
+     [
+      "wait",
+      0.5
+     ],
+     [
+      "eval",
+      "(()=>{const t=document.querySelector('textarea');t.focus();const s=\"Marina Homes rents and sells apartments in Dubai Marina and JLT. Rent from AED 75,000 a year, viewings are free. Open daily 9 am to 9 pm. How I text: short and warm, first names, one question at a time, never long paragraphs, always in the customer's own language.\";let i=0;const set=Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype,'value').set;const iv=setInterval(()=>{i+=2;set.call(t,s.slice(0,i));t.dispatchEvent(new Event('input',{bubbles:true}));if(i>=s.length)clearInterval(iv)},30)})()"
+     ]
+    ],
+    "zoom": [
+     0.5,
+     0.38,
+     1.06
+    ]
+   },
+   {
+    "say": "First names, short messages, and always in the customer's own language, from Arabic to Tagalog.",
+    "head": "In the customer's own <em>language</em>",
+    "do": [],
+    "zoom": [
+     0.5,
+     0.4,
+     1.08
+    ]
+   },
+   {
+    "say": "Save it. It even types at a natural pace, about ten characters a second.",
+    "head": "Types at a <em>human pace</em>",
+    "do": [
+     [
+      "tap",
+      "button:has-text(\"Save\")"
+     ],
+     [
+      "wait",
+      0.7
+     ],
+     [
+      "tap",
+      "button.ov-back"
+     ],
+     [
+      "wait",
+      0.6
+     ],
+     [
+      "tap",
+      "button.ov-tile:has-text(\"AI auto-reply\")"
+     ],
+     [
+      "wait",
+      0.9
+     ],
+     [
+      "tap",
+      "button.wzs-btn:has-text(\"Natural\")"
+     ]
+    ],
+    "zoom": [
+     0.5,
+     0.5,
+     1.14
+    ],
+    "zoom_at": 2.0
+   },
+   {
+    "say": "And the moment you reply yourself, it steps back. You stay in charge.",
+    "head": "You reply, it <em>steps back</em>",
+    "do": [
+     [
+      "tap",
+      "text=Natural (about 10 characters a second) >> nth=-1"
+     ],
+     [
+      "wait",
+      0.5
+     ],
+     [
+      "goto",
+      "#/b/{B}/inbox"
+     ],
+     [
+      "wait",
+      0.8
+     ],
+     [
+      "tap",
+      ".wa-row:has-text(\"Layla Mansour\")"
+     ],
+     [
+      "wait",
+      0.8
+     ],
+     [
+      "tap",
+      "button.wzs-btn:has-text(\"AI: automatic\")"
+     ]
+    ],
+    "zoom": [
+     0.5,
+     0.14,
+     1.1
+    ],
+    "zoom_at": 2.2,
+    "overlay": "tick",
+    "hold": 0.6
+   }
+  ],
+  "cta": {
+   "say": "Try it free for seven days, or book a free consultation. Comment TRIAL, and we'll send you the link.",
+   "title": "Automation that sounds like <em style=\"font-style:normal;color:#FFD45C\">you</em>"
+  }
+ }
+}
