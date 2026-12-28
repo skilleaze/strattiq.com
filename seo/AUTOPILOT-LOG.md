@@ -53,6 +53,9 @@ Draft text, waiting for Muneez's yes (one yes covers the list):
 | Bing Places, Apple Business | not created | only after the Google profile is confirmed | 2026-12-26 |
 
 ## Runs
+- 2026-12-28 Mon 05:46 run: health check passed (www 200, strattiq.com 308 to www, robots.txt and 3 sitemaps 200, all 134 sitemap addresses answer 200 and start with https://www.strattiq.com/, build of 126 pages with no change except sitemap dates, which were not pushed, last commit status success).
+- 2026-12-28 Mon (growth test): not due until 2027-01-11 (two weeks after the 26 Dec group), and no Search Console numbers are recorded yet, so WAVE stays 1 and no new group opens. No change needed, nothing sent with IndexNow.
+- 2026-12-28 Mon: nothing new for Muneez. The weekly Search Console numbers (see Needs browser) are still needed before the 11 Jan growth test can pass.
 - 2026-12-27 Sun 05:46 run: health check passed (www 200, strattiq.com 308 to www, robots.txt, 3 sitemaps, all 134 sitemap addresses answer 200, build of 126 pages with no change except sitemap dates, which were not pushed, last deploy success, all addresses on https://www.strattiq.com/). No page changed today, so nothing sent with IndexNow.
 - 2026-12-27 Sun (social plan, not scheduled: posting is done by the "STRATTIQ daily AI carousel" task and this task must not post): ideas for week of 28 Dec: (1) teach: what an AI consultant does, from /services/ai-consulting/; (2) teach: where workflow automation saves time, from /services/workflow-automation/; (3) product: WhatsTiq three day free trial; (4) link: /guides/best-whatsapp-chatbot-for-business/; (5) question: which task in your business do you repeat every day. No phone or WhatsApp number in any post.
 - 2026-12-27 Sun: nothing new for Muneez. Tomorrow is Monday but the growth test is not due until 2027-01-11, so no new group opens.
