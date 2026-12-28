@@ -108,6 +108,38 @@
    "new_design": "wire",
    "photos": [],
    "notes": "Dreamina not signed in, so photo free wire design. No photos reused."
+  },
+  {
+   "date": "2026-12-28",
+   "topics": [
+    "Vercel AI Gateway Auto Routing public beta",
+    "Guangzhou Internet Court: blogger liable for unchecked AI article (10,000 yuan)",
+    "AIR Security: malware topped skills.sh AI agent skills over Christmas"
+   ],
+   "keywords": [
+    "BRIEF"
+   ],
+   "keyword_note": "Planned AUDIT; Meta Business Suite not signed in, so BRIEF used everywhere",
+   "metricool_carousel_id": 489440885,
+   "metricool_reel_id": 489444077,
+   "scene_types": [
+    "hook",
+    "router",
+    "verdict",
+    "terminal",
+    "checklist",
+    "network",
+    "comment"
+   ],
+   "opening_scene": "hook",
+   "new_scene_types": [
+    "router",
+    "verdict",
+    "terminal"
+   ],
+   "design": "poster",
+   "photos": [],
+   "notes": "Dreamina and Meta not signed in in the built-in browser, so photo free poster design and BRIEF keyword. No photos reused. Voice 45.5 s, video 46.3 s."
   }
  ]
 }
