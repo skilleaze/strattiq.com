@@ -53,6 +53,9 @@ Draft text, waiting for Muneez's yes (one yes covers the list):
 | Bing Places, Apple Business | not created | only after the Google profile is confirmed | 2026-12-26 |
 
 ## Runs
+- 2026-12-29 Tue 05:46 run: health check passed (www 200, strattiq.com 308 to www, robots.txt and 3 sitemaps 200, all 134 sitemap addresses answer 200 and start with https://www.strattiq.com/, build of 126 pages with no change except sitemap dates, which were not pushed, last deploy success).
+- 2026-12-29 Tue (improve pages): no Search Console views or clicks are recorded, so pages could not be picked by views. Chose workflow automation instead (10,000 to 100,000 searches a month, shortest direct answer): 58 word direct answer and a new 60 word "What is workflow automation?" question on /services/workflow-automation/ and the 8 city pages (9 pages). Checks passed, pushed (dc2a291), live at 390 and 1280 wide with no sideways scroll, sent with IndexNow (200).
+- 2026-12-29 Tue: nothing new for Muneez. Tuesday's job needs the weekly Search Console numbers (see Needs browser) to choose pages by views and clicks.
 - 2026-12-28 Mon 05:46 run: health check passed (www 200, strattiq.com 308 to www, robots.txt and 3 sitemaps 200, all 134 sitemap addresses answer 200 and start with https://www.strattiq.com/, build of 126 pages with no change except sitemap dates, which were not pushed, last commit status success).
 - 2026-12-28 Mon (growth test): not due until 2027-01-11 (two weeks after the 26 Dec group), and no Search Console numbers are recorded yet, so WAVE stays 1 and no new group opens. No change needed, nothing sent with IndexNow.
 - 2026-12-28 Mon: nothing new for Muneez. The weekly Search Console numbers (see Needs browser) are still needed before the 11 Jan growth test can pass.
