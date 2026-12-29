@@ -1,0 +1,275 @@
+{
+ "series": "WhatsEaze explained",
+ "topic": "The follow-up playbook: day 1, day 3, day 7 (checklist)",
+ "slides": [
+  {
+   "kind": "cover",
+   "chip": "Part 6",
+   "kicker": "WhatsEaze explained",
+   "title": "The follow-up <em>playbook</em>: day 1, 3 and 7",
+   "size": 84,
+   "sub": "A simple checklist for chasing quiet leads without sounding pushy.",
+   "chat": {
+    "name": "Omar",
+    "status": "last seen 3 days ago",
+    "messages": [
+     {
+      "from": "them",
+      "text": "How much is the 1 bedroom per year?",
+      "time": "Fri"
+     },
+     {
+      "from": "me",
+      "text": "Hi Omar, here is the price list. Want to see it?",
+      "time": "Fri"
+     },
+     {
+      "from": "ai",
+      "text": "Hi Omar, did you get a chance to look at the details?",
+      "time": "Sat"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "chat",
+   "chip": "Part 6",
+   "kicker": "Checklist: day 1",
+   "title": "Day 1: a <em>light</em> nudge",
+   "size": 64,
+   "points": [
+    "Short and friendly, one or two lines",
+    "Use their first name",
+    "Ask one easy question"
+   ],
+   "chat": {
+    "name": "Hana",
+    "status": "online",
+    "messages": [
+     {
+      "from": "me",
+      "text": "Here is the menu for the event package.",
+      "time": "Mon"
+     },
+     {
+      "from": "ai",
+      "text": "Hi Hana, did the menu come through okay?",
+      "time": "Tue"
+     },
+     {
+      "from": "them",
+      "text": "Yes thanks! Is the price per person?",
+      "time": "Tue"
+     }
+    ]
+   },
+   "note": "Example chat, for illustration."
+  },
+  {
+   "kind": "chat",
+   "chip": "Part 6",
+   "kicker": "Checklist: day 3",
+   "title": "Day 3: bring <em>something new</em>",
+   "size": 64,
+   "points": [
+    "Add a photo, video or voice note",
+    "Give value, not pressure",
+    "Stops the moment they reply"
+   ],
+   "chat": {
+    "name": "Daniel",
+    "status": "last seen today",
+    "messages": [
+     {
+      "from": "ai",
+      "text": "Hi Daniel, here is a short video of the car you asked about. Still interested?",
+      "time": "Thu"
+     },
+     {
+      "from": "them",
+      "text": "Looks great. Can I test drive it Saturday?",
+      "time": "Thu"
+     }
+    ]
+   },
+   "note": "Example chat, for illustration."
+  },
+  {
+   "kind": "steps",
+   "chip": "Part 6",
+   "kicker": "Checklist: day 7",
+   "title": "Close the loop, <em>kindly</em>",
+   "size": 66,
+   "steps": [
+    {
+     "t": "Day 7: leave the door open",
+     "d": "“I'll close this for now. Reply anytime.” No guilt, no pressure.",
+     "n": "01"
+    },
+    {
+     "t": "Respect their time",
+     "d": "Only within your sending hours, never to opted-out contacts.",
+     "n": "02"
+    },
+    {
+     "t": "Let it run by itself",
+     "d": "Turn it on once. Every quiet lead in a stage gets chased for you.",
+     "n": "03"
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "chip": "Part 6",
+   "title": "Let follow-ups <em>chase for you.</em>",
+   "size": 84,
+   "sub": "Day 1, day 3, day 7, stopping the moment they reply. On the number you already use.",
+   "button": "Start your free 7-day trial",
+   "button2": "Or book a free consultation",
+   "comment": "Comment TRIAL and we will send you the link"
+  }
+ ],
+ "demo": {
+  "user": "owner",
+  "start": "#/b/{B}/followups",
+  "lines": [
+   {
+    "say": "Got a list of leads who went quiet? Send them all one follow-up, in under a minute.",
+    "head": "Nudge every quiet lead <em>at once</em>",
+    "do": [
+     [
+      "wait",
+      1.2
+     ],
+     [
+      "tap",
+      "button:has-text(\"New follow-up\")"
+     ]
+    ],
+    "zoom": [
+     0.0,
+     0.3,
+     1.12
+    ]
+   },
+   {
+    "say": "Pick the stage, like No answer, then add a filter: quiet for three days or more.",
+    "head": "Pick who gets <em>it</em>",
+    "do": [
+     [
+      "wait",
+      0.8
+     ],
+     [
+      "tap",
+      "text=More filters"
+     ],
+     [
+      "wait",
+      1.0
+     ],
+     [
+      "type",
+      "input[placeholder=\"any\"]",
+      "3"
+     ]
+    ],
+    "zoom": [
+     0.0,
+     0.5,
+     1.15
+    ]
+   },
+   {
+    "say": "Write it once. Their first name fills in for every person.",
+    "head": "Their name, filled in <em>for you</em>",
+    "do": [
+     [
+      "tap",
+      "button:has-text(\"Next\")"
+     ],
+     [
+      "wait",
+      0.5
+     ],
+     [
+      "type",
+      "textarea",
+      "Hi {{first_name}}, a new 2 bedroom just came in. Want the photos?"
+     ]
+    ],
+    "zoom": [
+     0.0,
+     0.38,
+     1.12
+    ]
+   },
+   {
+    "say": "You can add a photo, a video or a voice note too.",
+    "head": "Add a photo, video or <em>voice note</em>",
+    "do": [
+     [
+      "wait",
+      0.3
+     ]
+    ],
+    "zoom": [
+     0.0,
+     0.45,
+     1.18
+    ]
+   },
+   {
+    "say": "Then send it now, or schedule it for later, only inside your sending hours.",
+    "head": "Send now, or <em>later</em>",
+    "do": [
+     [
+      "tap",
+      "button:has-text(\"Next\")"
+     ],
+     [
+      "wait",
+      1.0
+     ],
+     [
+      "tap",
+      "button:has-text(\"Schedule\")"
+     ]
+    ],
+    "zoom": [
+     0.0,
+     0.4,
+     1.15
+    ]
+   },
+   {
+    "say": "Choose where they move next, tap send, and it's scheduled. Done.",
+    "head": "Scheduled. <em>Done.</em>",
+    "do": [
+     [
+      "wait",
+      0.4
+     ],
+     [
+      "eval",
+      "(()=>{const s=[...document.querySelectorAll('select')].pop();s.value=[...s.options].find(o=>o.text.includes('Move to Follow-up')).value;s.dispatchEvent(new Event('change',{bubbles:true}))})()"
+     ],
+     [
+      "wait",
+      1.4
+     ],
+     [
+      "tap",
+      "button:has-text(\"Send to\")"
+     ]
+    ],
+    "overlay": "tick",
+    "hold": 0.8
+   }
+  ],
+  "cta": {
+   "say": "Try it free for seven days, or book a free consultation. Comment TRIAL, and we'll send you the link.",
+   "title": "Chase quiet leads <em style=\"font-style:normal;color:#FFD45C\">today</em>"
+  }
+ }
+}
