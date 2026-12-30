@@ -76,11 +76,15 @@ async def film():
     import base64
     if U.get("reset"): subprocess.run(U["reset"], shell=True)
     shots = []  # (time, path)
+    HIDE_PHONES_JS = r"""(()=>{const re=/\s*(·\s*)?(\+\d[\d\s-]{7,}\d|\d{10,})/g;const fix=(r)=>{const w=document.createTreeWalker(r,NodeFilter.SHOW_TEXT);let n;while((n=w.nextNode())){if(re.test(n.nodeValue)){re.lastIndex=0;n.nodeValue=n.nodeValue.replace(re,'')}re.lastIndex=0}};
+const go=()=>{fix(document.body);new MutationObserver(ms=>ms.forEach(m=>{if(m.type==='characterData')fix(m.target.parentNode||document.body);else m.addedNodes.forEach(x=>fix(x.nodeType===3?x.parentNode:x))})).observe(document.body,{subtree:true,childList:true,characterData:true})};
+if(document.body)go();else document.addEventListener('DOMContentLoaded',go)})()"""
     async with async_playwright() as p:
         b = await p.chromium.launch(executable_path=os.environ.get("CHROME", "/usr/bin/google-chrome"))
         ctx = await b.new_context(viewport={"width": VW, "height": VH}, device_scale_factor=2, is_mobile=True, has_touch=True)
         await ctx.add_cookies([{"name": "wz", "value": TOKEN, "domain": "localhost", "path": "/"}])
         await ctx.add_init_script(TAP_JS)
+        await ctx.add_init_script(HIDE_PHONES_JS)  # never show any phone number on screen, even fake demo ones
         pg = await ctx.new_page()
         await pg.goto(APP + "/app" + D.get("start", "#/b/{B}").replace("{B}", BIZ)); await pg.wait_for_timeout(2500)
         cdp = await ctx.new_cdp_session(pg)

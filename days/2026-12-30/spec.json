@@ -1,0 +1,270 @@
+{
+ "series": "WhatsEaze explained",
+ "topic": "Five phones on the counter vs one shared inbox (compare)",
+ "slides": [
+  {
+   "kind": "cover",
+   "chip": "Part 7",
+   "kicker": "WhatsEaze explained",
+   "title": "Five phones on the counter, or <em>one inbox</em>?",
+   "size": 80,
+   "sub": "Same business, same customers. Two very different days.",
+   "chat": {
+    "name": "Sara",
+    "status": "online",
+    "messages": [
+     {
+      "from": "them",
+      "text": "Hi, is this the right number for deliveries?",
+      "time": "10:02"
+     },
+     {
+      "from": "me",
+      "text": "Yes it is, Sara. Your order goes out today.",
+      "time": "10:03"
+     },
+     {
+      "from": "them",
+      "text": "Perfect, thank you!",
+      "time": "10:03"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "chat",
+   "chip": "Part 7",
+   "kicker": "Before: five phones",
+   "title": "Before: five phones, <em>five inboxes</em>",
+   "size": 62,
+   "points": [
+    "Chats live on whoever holds the phone",
+    "Nobody knows who already replied",
+    "Phone in a drawer, customer waiting"
+   ],
+   "chat": {
+    "name": "Karim",
+    "status": "last seen yesterday",
+    "messages": [
+     {
+      "from": "them",
+      "text": "Hi, do you have this in size 42?",
+      "time": "Mon"
+     },
+     {
+      "from": "them",
+      "text": "Hello? Still waiting for an answer",
+      "time": "Tue"
+     },
+     {
+      "from": "them",
+      "text": "Never mind, found it somewhere else.",
+      "time": "Tue"
+     }
+    ]
+   },
+   "note": "Example chat, for illustration."
+  },
+  {
+   "kind": "chat",
+   "chip": "Part 7",
+   "kicker": "After: one shared inbox",
+   "title": "After: every number, <em>one screen</em>",
+   "size": 62,
+   "points": [
+    "All your WhatsApp numbers in one place",
+    "Name each one: Sales, Support, Branch 2",
+    "Switch between them in one click"
+   ],
+   "chat": {
+    "name": "Nadia",
+    "status": "online",
+    "messages": [
+     {
+      "from": "them",
+      "text": "Is the grey sofa still in stock?",
+      "time": "11:40"
+     },
+     {
+      "from": "me",
+      "text": "Yes! Want us to hold one for you until Saturday?",
+      "time": "11:41"
+     },
+     {
+      "from": "them",
+      "text": "Yes please, I will come in the morning.",
+      "time": "11:42"
+     }
+    ]
+   },
+   "note": "Example chat, for illustration."
+  },
+  {
+   "kind": "steps",
+   "chip": "Part 7",
+   "kicker": "Side by side",
+   "title": "What changes for <em>your team</em>",
+   "size": 64,
+   "steps": [
+    {
+     "t": "Everyone answers, from any computer",
+     "d": "Add as many agents as you need, on every plan. No phone passing around.",
+     "n": "01"
+    },
+    {
+     "t": "Each person sees their numbers",
+     "d": "Executives work on the numbers you assign them. Assistants read and reply.",
+     "n": "02"
+    },
+    {
+     "t": "Add numbers as you grow",
+     "d": "3 on Standard, 5 on Pro, unlimited on Ultra. Linked by QR, like WhatsApp Web.",
+     "n": "03"
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "chip": "Part 7",
+   "title": "Put the phones <em>down.</em>",
+   "size": 84,
+   "sub": "Every WhatsApp number in one shared inbox, for your whole team. On the numbers you already use.",
+   "button": "Start your free 7-day trial",
+   "button2": "Or book a free consultation",
+   "comment": "Comment TRIAL and we will send you the link"
+  }
+ ],
+ "demo": {
+  "user": "owner",
+  "start": "#/b/{B}",
+  "lines": [
+   {
+    "say": "Three WhatsApp numbers used to mean three phones on the counter. Here's the after.",
+    "head": "Three numbers. <em>One</em> dashboard.",
+    "do": [
+     [
+      "wait",
+      1.4
+     ],
+     [
+      "tap",
+      "text=3 connected"
+     ]
+    ]
+   },
+   {
+    "say": "Sales, Rentals and Support. Each one named, all connected in one place.",
+    "head": "Every number, <em>named</em>",
+    "do": [
+     [
+      "wait",
+      0.6
+     ],
+     [
+      "scroll",
+      160
+     ]
+    ]
+   },
+   {
+    "say": "Adding one more? Give it a name, then scan the QR code, like WhatsApp Web.",
+    "head": "Add a number with a <em>QR code</em>",
+    "do": [
+     [
+      "tap",
+      "text=Add another WhatsApp number"
+     ],
+     [
+      "wait",
+      0.6
+     ],
+     [
+      "type",
+      "input[placeholder^=\"e.g.\"]",
+      "Branch 2"
+     ],
+     [
+      "wait",
+      0.3
+     ],
+     [
+      "tap",
+      "button:has-text(\"Show QR code\")"
+     ]
+    ],
+    "overlay": "scan"
+   },
+   {
+    "say": "A few seconds later, it's connected. Same team, same AI setup.",
+    "head": "Connected. <em>Four</em> numbers.",
+    "do": [
+     [
+      "wait",
+      2.0
+     ],
+     [
+      "scroll",
+      520
+     ]
+    ],
+    "overlay": "tick",
+    "hold": 0.6
+   },
+   {
+    "say": "Switch between numbers from the menu, or see them all together.",
+    "head": "Switch in <em>one tap</em>",
+    "do": [
+     [
+      "tap",
+      "nav >> text=More"
+     ],
+     [
+      "wait",
+      0.5
+     ],
+     [
+      "tap",
+      "button[aria-label=\"WhatsApp number\"]"
+     ]
+    ],
+    "zoom": [
+     0.0,
+     0.05,
+     1.15
+    ]
+   },
+   {
+    "say": "And each person works on the numbers you assign them. Unlimited team members, on every plan.",
+    "head": "The right numbers for <em>each person</em>",
+    "do": [
+     [
+      "tap",
+      "[role=option]:has-text(\"All WhatsApp\")"
+     ],
+     [
+      "wait",
+      0.3
+     ],
+     [
+      "goto",
+      "#/b/{B}/team"
+     ],
+     [
+      "wait",
+      0.6
+     ]
+    ],
+    "zoom": [
+     0.25,
+     0.15,
+     1.2
+    ],
+    "hold": 0.6
+   }
+  ],
+  "cta": {
+   "say": "Try it free for seven days, or book a free consultation. Comment TRIAL, and we'll send you the link.",
+   "title": "One inbox for <em style=\"font-style:normal;color:#FFD45C\">every number</em>"
+  }
+ }
+}
