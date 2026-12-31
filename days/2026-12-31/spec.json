@@ -1,0 +1,262 @@
+{
+ "series": "WhatsEaze explained",
+ "topic": "How restaurants and cafes use WhatsApp automation (list)",
+ "slides": [
+  {
+   "kind": "cover",
+   "chip": "Part 8",
+   "kicker": "WhatsEaze explained",
+   "title": "5 ways restaurants and cafes use <em>WhatsApp automation</em>",
+   "size": 74,
+   "sub": "Fewer missed orders, faster answers, and offers your regulars actually open.",
+   "chat": {
+    "name": "Lina",
+    "status": "online",
+    "messages": [
+     {
+      "from": "them",
+      "text": "Are you still open? Do you deliver to JLT?",
+      "time": "10:48 pm"
+     },
+     {
+      "from": "ai",
+      "text": "Hi Lina! Yes, we deliver to JLT. Want me to send the menu?",
+      "time": "10:48 pm"
+     },
+     {
+      "from": "them",
+      "text": "Yes please!",
+      "time": "10:49 pm"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "chat",
+   "chip": "Part 8",
+   "kicker": "Way 1",
+   "title": "Menu, hours and delivery, <em>answered</em>",
+   "size": 62,
+   "points": [
+    "Replies in seconds, even at the dinner rush",
+    "Uses only the prices and facts you give it",
+    "Sends your menu or catalog link on request"
+   ],
+   "chat": {
+    "name": "Daniel",
+    "status": "online",
+    "messages": [
+     {
+      "from": "them",
+      "text": "What time do you close on Friday?",
+      "time": "6:12 pm"
+     },
+     {
+      "from": "ai",
+      "text": "We are open until 1 am on Fridays. Want to book a table?",
+      "time": "6:12 pm"
+     },
+     {
+      "from": "them",
+      "text": "Table for 4 at 9 please",
+      "time": "6:13 pm"
+     }
+    ]
+   },
+   "note": "Example chat, for illustration."
+  },
+  {
+   "kind": "chat",
+   "chip": "Part 8",
+   "kicker": "Way 2",
+   "title": "Arabic or English, <em>same fast reply</em>",
+   "size": 62,
+   "points": [
+    "Replies in the language the guest writes",
+    "Listens to voice notes and looks at photos",
+    "Unsure? It checks and alerts your team"
+   ],
+   "chat": {
+    "name": "Omar",
+    "status": "online",
+    "messages": [
+     {
+      "from": "them",
+      "text": "هل عندكم أطباق نباتية؟",
+      "time": "1:05 pm"
+     },
+     {
+      "from": "ai",
+      "text": "نعم! عندنا أطباق نباتية كثيرة. أرسل لك القائمة؟",
+      "time": "1:05 pm"
+     },
+     {
+      "from": "them",
+      "voice": "0:07",
+      "time": "1:06 pm"
+     },
+     {
+      "from": "ai",
+      "text": "Got it, one falafel wrap with extra tahini. Delivery or pickup?",
+      "time": "1:06 pm"
+     }
+    ]
+   },
+   "note": "Example chat, for illustration."
+  },
+  {
+   "kind": "steps",
+   "chip": "Part 8",
+   "kicker": "Ways 3 to 5",
+   "title": "Fill tables on <em>quiet nights</em>",
+   "size": 64,
+   "steps": [
+    {
+     "n": "03",
+     "t": "Send offers to your regulars",
+     "d": "A new dish or a weekday deal, with each guest's first name. Sent one by one at a natural pace."
+    },
+    {
+     "n": "04",
+     "t": "Follow up on quiet chats",
+     "d": "Asked about a booking but went quiet? A friendly nudge after 1, 3 or 7 days, stopping when they reply."
+    },
+    {
+     "n": "05",
+     "t": "One inbox for every branch",
+     "d": "Each location's number in one dashboard. Your whole team answers from any computer."
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "chip": "Part 8",
+   "title": "Let WhatsApp take the <em>orders.</em>",
+   "size": 84,
+   "sub": "Fast replies in your guests' language, and offers sent safely. On the number you already use.",
+   "button": "Start your free 7-day trial",
+   "button2": "Or book a free consultation",
+   "comment": "Comment TRIAL and we will send you the link"
+  }
+ ],
+ "demo": {
+  "user": "owner",
+  "start": "#/b/{B}/campaigns",
+  "lines": [
+   {
+    "say": "Three rules for WhatsApp bulk messages that don't get your number banned.",
+    "head": "3 rules for bulk messages <em>without a ban</em>",
+    "do": [
+     [
+      "wait",
+      1.2
+     ],
+     [
+      "tap",
+      "button:has-text(\"New campaign\")"
+     ]
+    ]
+   },
+   {
+    "say": "Rule one: make it personal. Every message starts with their first name.",
+    "head": "Rule 1: make it <em>personal</em>",
+    "do": [
+     [
+      "type",
+      "textarea",
+      "Hi {{first_name}}, new flats just listed!"
+     ]
+    ],
+    "zoom": [
+     0.0,
+     0.25,
+     1.15
+    ]
+   },
+   {
+    "say": "Rule two: only message people who know you, like everyone who already messaged you.",
+    "head": "Rule 2: only people who <em>know you</em>",
+    "do": [
+     [
+      "tap",
+      "button:has-text(\"Next\")"
+     ],
+     [
+      "wait",
+      0.6
+     ],
+     [
+      "tap",
+      "#aud__btn"
+     ],
+     [
+      "wait",
+      0.8
+     ],
+     [
+      "tap",
+      "[role=option]:has-text(\"Saved from chats\")"
+     ]
+    ],
+    "zoom": [
+     0.0,
+     0.3,
+     1.12
+    ]
+   },
+   {
+    "say": "Check it before it goes. Each person sees their own name, not a copy pasted to everyone.",
+    "head": "Their name, in <em>every</em> message",
+    "do": [
+     [
+      "wait",
+      0.4
+     ],
+     [
+      "tap",
+      "button:has-text(\"Next\")"
+     ]
+    ]
+   },
+   {
+    "say": "Rule three: go slow. Messages leave one by one, at a natural pace, with a daily limit.",
+    "head": "Rule 3: let it go <em>slow</em>",
+    "do": [
+     [
+      "wait",
+      0.5
+     ],
+     [
+      "scroll",
+      260
+     ]
+    ],
+    "zoom": [
+     0.0,
+     0.45,
+     1.05
+    ]
+   },
+   {
+    "say": "And anyone who opted out is always skipped. Pick a time, and you're done.",
+    "head": "Opt-outs, <em>always</em> skipped",
+    "do": [
+     [
+      "wait",
+      0.8
+     ],
+     [
+      "tap",
+      "label:has-text(\"Later, at\")"
+     ]
+    ],
+    "overlay": "tick",
+    "hold": 0.6
+   }
+  ],
+  "cta": {
+   "say": "Try it free for seven days, or book a free consultation. Comment TRIAL, and we'll send you the link.",
+   "title": "Bulk messages, <em style=\"font-style:normal;color:#FFD45C\">sent safely</em>"
+  }
+ }
+}
