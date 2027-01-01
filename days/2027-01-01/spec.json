@@ -1,0 +1,285 @@
+{
+ "series": "WhatsEaze explained",
+ "topic": "Teach the AI your business in plain words (deep dive)",
+ "slides": [
+  {
+   "kind": "cover",
+   "chip": "Part 9",
+   "kicker": "WhatsEaze explained",
+   "title": "Teach the AI your business in <em>plain words</em>",
+   "size": 76,
+   "sub": "No code, no flowcharts. Explain it like you would to a new team member.",
+   "chat": {
+    "name": "Noor",
+    "status": "online",
+    "messages": [
+     {
+      "from": "them",
+      "text": "How much is a cut and blow dry?",
+      "time": "8:40 pm"
+     },
+     {
+      "from": "ai",
+      "text": "Hi Noor! A cut and blow dry is AED 180 and takes about an hour. Shall I book you in?",
+      "time": "8:40 pm"
+     },
+     {
+      "from": "them",
+      "text": "Yes, Saturday morning?",
+      "time": "8:41 pm"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "chat",
+   "chip": "Part 9",
+   "kicker": "Step 1",
+   "title": "Write what you <em>sell and charge</em>",
+   "size": 62,
+   "points": [
+    "Services, prices and hours, in your own words",
+    "Add your website and it learns your products",
+    "Add files it can send, like a price list"
+   ],
+   "chat": {
+    "name": "Priya",
+    "status": "online",
+    "messages": [
+     {
+      "from": "them",
+      "text": "Do you do keratin treatments?",
+      "time": "11:05 am"
+     },
+     {
+      "from": "ai",
+      "text": "Yes! Keratin starts from AED 450, depending on hair length. Want our price list?",
+      "time": "11:05 am"
+     },
+     {
+      "from": "them",
+      "text": "Yes please",
+      "time": "11:06 am"
+     }
+    ]
+   },
+   "note": "Example chat, for illustration."
+  },
+  {
+   "kind": "chat",
+   "chip": "Part 9",
+   "kicker": "Step 2",
+   "title": "Tell it <em>how you text</em>",
+   "size": 62,
+   "points": [
+    "Short, friendly replies in your style",
+    "Answers in the language the customer uses",
+    "Types at a natural pace, like a person"
+   ],
+   "chat": {
+    "name": "Sara",
+    "status": "online",
+    "messages": [
+     {
+      "from": "them",
+      "text": "هل عندكم موعد يوم الجمعة؟",
+      "time": "4:18 pm"
+     },
+     {
+      "from": "ai",
+      "text": "أهلاً سارة! نعم، عندنا موعد الساعة 4 مساءً. أحجز لك؟",
+      "time": "4:18 pm"
+     },
+     {
+      "from": "them",
+      "text": "تمام، شكراً",
+      "time": "4:19 pm"
+     }
+    ]
+   },
+   "note": "Example chat, for illustration."
+  },
+  {
+   "kind": "steps",
+   "chip": "Part 9",
+   "kicker": "Step 3",
+   "title": "It never <em>guesses</em>",
+   "size": 64,
+   "steps": [
+    {
+     "n": "01",
+     "t": "Only your facts",
+     "d": "It uses only the prices and details you gave it. It never invents a price."
+    },
+    {
+     "n": "02",
+     "t": "Unsure? It checks",
+     "d": "For anything else it says it will check, and you get a WhatsApp alert to step in."
+    },
+    {
+     "n": "03",
+     "t": "No half-ready start",
+     "d": "Until it knows what you do, what you sell and how to reach you, it stays off."
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "chip": "Part 9",
+   "title": "Explain it once. <em>Let it answer.</em>",
+   "size": 84,
+   "sub": "Write what you sell in plain words. WhatsEaze replies in seconds, in your style, on the number you already use.",
+   "button": "Start your free 7-day trial",
+   "button2": "Or book a free consultation",
+   "comment": "Comment TRIAL and we will send you the link"
+  }
+ ],
+ "demo": {
+  "user": "owner",
+  "start": "#/b/{B}/inbox",
+  "lines": [
+   {
+    "say": "Midnight, a customer writes in Arabic. At lunch, someone sends a voice note in Malayalam. Who answers?",
+    "head": "Arabic at midnight. A <em>voice note</em> at lunch.",
+    "do": [
+     [
+      "wait",
+      1.0
+     ],
+     [
+      "scroll",
+      260
+     ],
+     [
+      "wait",
+      1.2
+     ],
+     [
+      "scroll",
+      -260
+     ]
+    ]
+   },
+   {
+    "say": "Every chat lands in one inbox, and the AI reads the whole chat before it answers.",
+    "head": "It reads the <em>whole chat</em> first",
+    "do": [
+     [
+      "tap",
+      ".wa-row:has-text(\"Layla Mansour\")"
+     ]
+    ],
+    "zoom": [
+     0.5,
+     0.35,
+     1.15
+    ],
+    "zoom_at": 0.8
+   },
+   {
+    "say": "Turn the AI on for this chat. It replies in the language they wrote in, short and friendly.",
+    "head": "Replies in <em>their language</em>",
+    "do": [
+     [
+      "tap",
+      "button.wzs-btn[aria-label=\"AI in this chat\"]"
+     ],
+     [
+      "wait",
+      0.7
+     ],
+     [
+      "tap",
+      "[role=option]:has-text(\"AI: always on\")"
+     ]
+    ],
+    "zoom": [
+     0.8,
+     0.14,
+     1.22
+    ]
+   },
+   {
+    "say": "Voice notes? It listens first. Photos? It looks at them, then replies.",
+    "head": "It listens to <em>voice notes</em>",
+    "do": [
+     [
+      "wait",
+      0.3
+     ],
+     [
+      "tap",
+      "[aria-label=Attach]"
+     ]
+    ],
+    "zoom": [
+     0.25,
+     0.72,
+     1.25
+    ]
+   },
+   {
+    "say": "It only uses what you told it. Not sure? It says it will check, and alerts you on WhatsApp.",
+    "head": "Unsure? It <em>alerts you</em>",
+    "do": [
+     [
+      "tap",
+      "[aria-label=Attach]"
+     ],
+     [
+      "goto",
+      "#/b/{B}"
+     ],
+     [
+      "wait",
+      0.8
+     ],
+     [
+      "tap",
+      "button.ov-tile:has-text(\"AI auto-reply\")"
+     ],
+     [
+      "wait",
+      1.0
+     ],
+     [
+      "scroll",
+      220
+     ]
+    ],
+    "zoom": [
+     0.5,
+     0.7,
+     1.15
+    ],
+    "zoom_at": 1.8
+   },
+   {
+    "say": "And on Ultra, it can answer a voice note with a voice note, in your own voice.",
+    "head": "Voice replies in <em>your voice</em>",
+    "do": [
+     [
+      "tap",
+      "button.ov-back"
+     ],
+     [
+      "wait",
+      0.8
+     ]
+    ],
+    "zoom": [
+     0.0,
+     0.42,
+     1.2
+    ],
+    "zoom_at": 0.9,
+    "overlay": "tick",
+    "hold": 0.4
+   }
+  ],
+  "cta": {
+   "say": "Try it free for seven days, or book a free consultation. Comment TRIAL, and we'll send you the link.",
+   "title": "Every language, <em style=\"font-style:normal;color:#FFD45C\">one AI</em>"
+  }
+ }
+}
