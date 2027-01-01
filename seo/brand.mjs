@@ -2,6 +2,11 @@
 const fill = (t, c, l = "") => t.replace(/\{c\}/g, c.name).replace(/\{l\}/g, l);
 export const B = {
  "name": "STRATTIQ",
+ "facts": {
+  "/dubai/ai-consulting": ["In April 2024 Dubai launched the Dubai Universal Blueprint for Artificial Intelligence, starting with a Chief AI Officer in every Dubai government entity.", "Gulf News, 29 April 2024", "https://gulfnews.com/uae/government/sheikh-hamdan-announces-launch-of-dubai-universal-blueprint-for-artificial-intelligence-1.1714404361861"],
+  "/dubai": ["The UAE Government launched the UAE Strategy for Artificial Intelligence in October 2017.", "UAE Government portal", "https://u.ae/en/about-the-uae/strategies-initiatives-and-awards/strategies-plans-and-visions/ai/uae-strategy-for-artificial-intelligence"],
+  "/abu-dhabi/ai-consulting": ["Abu Dhabi is home to the Mohamed bin Zayed University of Artificial Intelligence (MBZUAI) in Masdar City.", "MBZUAI", "https://mbzuai.ac.ae/news/mbzuai-welcomes-first-cohort-of-students/"]
+ },
  "site": "https://www.strattiq.com",
  "out": ".",
  "mode": "folder",
