@@ -103,6 +103,21 @@
     "video": "2026-12-31T18:30:00+04:00"
    },
    "files": "posts/2026-12-31"
+  },
+  {
+   "date": "2027-01-01",
+   "n": 9,
+   "carousel_topic": "Teach the AI your business in plain words (deep dive)",
+   "reel_topic": "Arabic at midnight, a Malayalam voice note at lunch, one AI answers both: inbox, AI always on for a chat, attachments (voice notes, photos), alert when unsure, voice replies in your voice (app demo)",
+   "carousel_metricool_id": 497321768,
+   "video_metricool_id": 497321862,
+   "carousel_time": "12:15",
+   "video_time": "18:30",
+   "times": {
+    "carousel": "2027-01-01T12:15:00+04:00",
+    "video": "2027-01-01T18:30:00+04:00"
+   },
+   "files": "posts/2027-01-01"
   }
  ]
 }
