@@ -118,6 +118,21 @@
     "video": "2027-01-01T18:30:00+04:00"
    },
    "files": "posts/2027-01-01"
+  },
+  {
+   "date": "2027-01-02",
+   "n": 10,
+   "carousel_topic": "5 numbers every business should track on WhatsApp (list)",
+   "reel_topic": "Know what's working: WhatsApp analytics in 30 seconds: chats counted, where they came from, conversion by source, who answered and how fast, busiest hours (app demo of analytics)",
+   "carousel_metricool_id": 498963721,
+   "video_metricool_id": 498963736,
+   "carousel_time": "12:15",
+   "video_time": "18:30",
+   "times": {
+    "carousel": "2027-01-02T12:15:00+04:00",
+    "video": "2027-01-02T18:30:00+04:00"
+   },
+   "files": "posts/2027-01-02"
   }
  ]
 }
