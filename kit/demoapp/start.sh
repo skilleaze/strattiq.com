@@ -20,6 +20,8 @@ cd $DASH && (node server.js > $W/app.log 2>&1 &); sleep 10   # first start creat
 pkill -f "node server.js"; sleep 1
 psql -h $W -p 5499 -U postgres -d wzdemo -q -f $K/seed.sql
 psql -h $W -p 5499 -U postgres -d wzdemo -q -c "update wz.users set password_hash='local-demo-no-login'; update wz.leads set stage_at = now() - (now() - stage_at) where true"
+# The seed is a snapshot taken 2026-12-23: move every timestamp forward so the demo data always looks recent (analytics "7 days" etc.)
+psql -h $W -p 5499 -U postgres -d wzdemo -q -At -c "select format('update wz.%I set %I = %I + (now() - timestamptz ''2026-12-23 17:00+04'') where %I is not null;', table_name, column_name, column_name, column_name) from information_schema.columns where table_schema='wz' and data_type like 'timestamp%'" | psql -h $W -p 5499 -U postgres -d wzdemo -q >/dev/null
 (node server.js > $W/app.log 2>&1 &); sleep 8
 for u in owner:a0000000-0000-4000-8000-000000000001 fresh:a0000000-0000-4000-8000-000000000009; do
   node -e "console.log(require('$DASH/node_modules/jsonwebtoken').sign({sub:'${u#*:}'},process.env.JWT_SECRET,{expiresIn:'2d'}))" > $W/tok-${u%%:*}.txt; done

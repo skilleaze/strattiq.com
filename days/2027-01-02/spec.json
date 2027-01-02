@@ -1,0 +1,274 @@
+{
+ "series": "WhatsEaze explained",
+ "topic": "5 numbers every business should track on WhatsApp (list)",
+ "slides": [
+  {
+   "kind": "cover",
+   "chip": "Part 10",
+   "kicker": "WhatsEaze explained",
+   "title": "5 numbers every business should <em>track on WhatsApp</em>",
+   "size": 72,
+   "sub": "You can't fix what you can't see. Here is what to check every week.",
+   "chat": {
+    "name": "Hana",
+    "status": "online",
+    "messages": [
+     {
+      "from": "them",
+      "text": "Hi, I asked about the sofa this morning. Anyone there?",
+      "time": "3:12 pm"
+     },
+     {
+      "from": "them",
+      "text": "Never mind, found one elsewhere.",
+      "time": "4:40 pm"
+     }
+    ]
+   }
+  },
+  {
+   "kind": "chat",
+   "chip": "Part 10",
+   "kicker": "Numbers 1 and 2",
+   "title": "How many write, and <em>how fast</em> they hear back",
+   "size": 58,
+   "points": [
+    "New chats per day and per week",
+    "Reply times for the AI and your team",
+    "Slow replies are where sales slip away"
+   ],
+   "chat": {
+    "name": "Omar",
+    "status": "online",
+    "messages": [
+     {
+      "from": "them",
+      "text": "Do you have a 3 seater in grey?",
+      "time": "9:02 pm"
+     },
+     {
+      "from": "ai",
+      "text": "Hi Omar! Yes, the grey 3 seater is in stock. Want photos and the price?",
+      "time": "9:02 pm"
+     },
+     {
+      "from": "them",
+      "text": "Yes please",
+      "time": "9:03 pm"
+     }
+    ]
+   },
+   "note": "Example chat, for illustration."
+  },
+  {
+   "kind": "chat",
+   "chip": "Part 10",
+   "kicker": "Number 3",
+   "title": "Who <em>answered</em> each chat",
+   "size": 62,
+   "points": [
+    "See which team member replied",
+    "Spot chats nobody picked up",
+    "Give each chat a clear owner"
+   ],
+   "chat": {
+    "name": "Mira",
+    "status": "online",
+    "messages": [
+     {
+      "from": "them",
+      "text": "Can I change my delivery to Saturday?",
+      "time": "11:20 am"
+     },
+     {
+      "from": "ai",
+      "text": "Sure, Mira. I have passed this to Laila from our delivery team, she will confirm shortly.",
+      "time": "11:20 am"
+     },
+     {
+      "from": "them",
+      "text": "Perfect, thanks",
+      "time": "11:21 am"
+     }
+    ]
+   },
+   "note": "Example chat, for illustration."
+  },
+  {
+   "kind": "steps",
+   "chip": "Part 10",
+   "kicker": "Numbers 4 and 5",
+   "title": "When they write, and <em>what works</em>",
+   "size": 62,
+   "steps": [
+    {
+     "n": "04",
+     "t": "Your busiest hours",
+     "d": "See the hours customers are most active, by day of the week. Staff up or let the AI cover them."
+    },
+    {
+     "n": "05",
+     "t": "Replies to each campaign",
+     "d": "See who replied to every bulk message, so you send more of what works."
+    },
+    {
+     "n": "+",
+     "t": "Bonus: leads by source",
+     "d": "Meta ad, campaign or organic. See how many convert from each one."
+    }
+   ]
+  },
+  {
+   "kind": "cta",
+   "chip": "Part 10",
+   "title": "See what's working. <em>Do more of it.</em>",
+   "size": 82,
+   "sub": "WhatsEaze shows messages, reply times, who answered and your busiest hours. Analytics come with every plan.",
+   "button": "Start your free 7-day trial",
+   "button2": "Or book a free consultation",
+   "comment": "Comment TRIAL and we will send you the link"
+  }
+ ],
+ "demo": {
+  "user": "owner",
+  "start": "#/b/{B}/analytics",
+  "lines": [
+   {
+    "say": "How many people messaged your business this week? And how many actually got an answer?",
+    "head": "Do you know your <em>numbers</em>?",
+    "do": [
+     [
+      "wait",
+      1.2
+     ],
+     [
+      "scroll",
+      120
+     ],
+     [
+      "wait",
+      0.8
+     ],
+     [
+      "scroll",
+      -120
+     ]
+    ]
+   },
+   {
+    "say": "Open Analytics. Chats, new customers, and how many your AI and team handled, for any period.",
+    "head": "Every chat, <em>counted</em>",
+    "do": [
+     [
+      "tap",
+      "button.seg:has-text(\"30 days\")"
+     ],
+     [
+      "wait",
+      1.6
+     ],
+     [
+      "tap",
+      "button.seg:has-text(\"7 days\")"
+     ]
+    ]
+   },
+   {
+    "say": "See where chats came from: your Meta ads, your campaigns, or people who found you.",
+    "head": "Where chats <em>came from</em>",
+    "do": [
+     [
+      "scroll",
+      320
+     ],
+     [
+      "wait",
+      0.4
+     ],
+     [
+      "scroll",
+      320
+     ]
+    ],
+    "zoom": [
+     0.5,
+     0.5,
+     1.1
+    ],
+    "zoom_at": 1.2
+   },
+   {
+    "say": "Every lead by stage and by source, with the conversion rate for each one.",
+    "head": "Which source <em>converts</em>",
+    "do": [
+     [
+      "scroll",
+      420
+     ],
+     [
+      "wait",
+      0.4
+     ],
+     [
+      "scroll",
+      420
+     ]
+    ]
+   },
+   {
+    "say": "Who answered, the AI or your team, and how fast every reply went out.",
+    "head": "Who replied, and <em>how fast</em>",
+    "do": [
+     [
+      "scroll",
+      340
+     ],
+     [
+      "wait",
+      0.4
+     ],
+     [
+      "scroll",
+      340
+     ]
+    ],
+    "zoom": [
+     0.5,
+     0.45,
+     1.1
+    ],
+    "zoom_at": 1.2
+   },
+   {
+    "say": "And the hours your customers write most, so you are ready when it gets busy.",
+    "head": "Your <em>busiest hours</em>",
+    "do": [
+     [
+      "scroll",
+      260
+     ],
+     [
+      "wait",
+      0.4
+     ],
+     [
+      "scroll",
+      240
+     ]
+    ],
+    "zoom": [
+     0.5,
+     0.35,
+     1.1
+    ],
+    "zoom_at": 1.2,
+    "overlay": "tick",
+    "hold": 0.4
+   }
+  ],
+  "cta": {
+   "say": "Try it free for seven days, or book a free consultation. Comment TRIAL, and we'll send you the link.",
+   "title": "Know what's <em style=\"font-style:normal;color:#FFD45C\">working</em>"
+  }
+ }
+}
